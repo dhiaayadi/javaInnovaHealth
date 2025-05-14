@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Line?>
+
+<StackPane xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="controller.FormRendezVousController"
+           stylesheets="@styles.css"
+           prefWidth="1233" prefHeight="760">
+
+    <!-- Background Image Layer -->
+    <ImageView fitHeight="760" fitWidth="1233">
+        <image>
+            <Image url="@bgfront.png" />
+        </image>
+    </ImageView>
+
+    <!-- Main Layout Container -->
+    <AnchorPane prefWidth="1233" prefHeight="760">
+        <!-- Top Contact Bar -->
+        <HBox layoutY="0" prefHeight="30" prefWidth="1233" styleClass="top-bar">
+            <children>
+                <Label text="✉️ Aide@novenaHealth.com" styleClass="top-bar-text">
+                    <padding>
+                        <Insets left="50" />
+                    </padding>
+                </Label>
+                <Label text="📍 Address Ta-134/A, New York, USA" styleClass="top-bar-text" HBox.hgrow="ALWAYS">
+                    <padding>
+                        <Insets left="20" />
+                    </padding>
+                </Label>
+                <Label text="📞 Call Now: 823-4565-13456" styleClass="top-bar-text">
+                    <padding>
+                        <Insets right="50" />
+                    </padding>
+                </Label>
+            </children>
+        </HBox>
+
+        <!-- Header Section with Logo and Navigation -->
+        <HBox layoutY="30" prefHeight="80" prefWidth="1233" styleClass="header">
+            <children>
+                <!-- Logo -->
+                <HBox alignment="CENTER_LEFT">
+                    <padding>
+                        <Insets left="50" />
+                    </padding>
+                    <children>
+                        <Label text="🏥" styleClass="hospital-icon" />
+                        <Label text="Novena" styleClass="header-title" />
+                    </children>
+                </HBox>
+
+                <!-- Navigation Menu -->
+                <HBox fx:id="navBar" alignment="CENTER" spacing="10" HBox.hgrow="ALWAYS" styleClass="nav-bar-container">
+                    <padding>
+                        <Insets right="50" top="10" bottom="10"/>
+                    </padding>
+                    <children>
+                        <Button fx:id="homeButton" text="Home" styleClass="nav-button" onAction="#handleHomeButtonAction" />
+                        <Button text="About" styleClass="nav-button" />
+                        <Button text="Offres" styleClass="nav-button" />
+                        <Button text="Department" styleClass="nav-button" />
+                        <Button text="Doctors" styleClass="nav-button" />
+                        <Button text="Blog" styleClass="nav-button" />
+                        <Button text="Contact" styleClass="nav-button" />
+
+                        <!-- Bouton Utilisateur avec menu -->
+                        <VBox alignment="CENTER_RIGHT" spacing="5">
+                            <Button fx:id="userButton" styleClass="user-button">
+                                <graphic>
+                                    <Label text="👤" styleClass="user-icon" />
+                                </graphic>
+                            </Button>
+                            <VBox fx:id="userMenu" styleClass="user-menu" visible="false">
+                                <Button fx:id="editProfileButton" text="Modifier profil" styleClass="user-menu-button" />
+                                <Button fx:id="logoutButton" text="Se déconnecter" styleClass="user-menu-button" />
+                            </VBox>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </HBox>
+
+        <!-- Main Content Section -->
+        <VBox layoutX="100" layoutY="120" spacing="25" styleClass="content-container">
+            <children>
+                <!-- Tagline with Red Line -->
+                <HBox alignment="CENTER_LEFT" spacing="15" styleClass="tagline-container">
+                    <children>
+                        <Line styleClass="tagline-line" startX="0" startY="0" endX="48" endY="0" />
+                        <Label text="PRENDRE UN RENDEZ-VOUS" styleClass="tagline" />
+                    </children>
+                </HBox>
+
+                <!-- Main Title -->
+                <VBox spacing="5">
+                    <children>
+                        <Label text="Formulaire de" styleClass="main-title" />
+                        <Label text="Rendez-vous" styleClass="main-title" />
+                    </children>
+                </VBox>
+
+                <!-- Description -->
+                <VBox spacing="5" prefWidth="500">
+                    <children>
+                        <Label text="Remplissez les détails pour prendre un rendez-vous avec nos spécialistes" styleClass="description" />
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+
+        <!-- Formulaire dans une zone de défilement -->
+        <ScrollPane layoutX="50" layoutY="280" prefWidth="1133" prefHeight="400" styleClass="scroll-pane">
+            <content>
+                <VBox alignment="TOP_CENTER" style="-fx-padding: 20;">
+                    <GridPane hgap="15" vgap="8" alignment="CENTER" styleClass="form-grid">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="160" maxWidth="160" halignment="RIGHT"/>
+                            <ColumnConstraints minWidth="300" maxWidth="400"/>
+                        </columnConstraints>
+
+                        <!-- Nom client -->
+                        <Label text="Nom client:" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="form-label"/>
+                        <TextField fx:id="nomClientField" GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="form-field"/>
+                        <Label fx:id="nomError" styleClass="form-error" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <!-- Titre -->
+                        <Label text="Titre:" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="form-label"/>
+                        <TextField fx:id="titleField" GridPane.rowIndex="2" GridPane.columnIndex="1" styleClass="form-field"/>
+                        <Label fx:id="titleError" styleClass="form-error" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                        <!-- Lieu -->
+                        <Label text="Lieu:" GridPane.rowIndex="4" GridPane.columnIndex="0" styleClass="form-label"/>
+                        <TextField fx:id="lieuField" GridPane.rowIndex="4" GridPane.columnIndex="1" styleClass="form-field"/>
+                        <Label fx:id="lieuError" styleClass="form-error" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                        <!-- Adresse -->
+                        <Label text="Adresse:" GridPane.rowIndex="6" GridPane.columnIndex="0" styleClass="form-label"/>
+                        <TextField fx:id="adresseField" GridPane.rowIndex="6" GridPane.columnIndex="1" styleClass="form-field"/>
+                        <Label fx:id="adresseError" styleClass="form-error" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+                        <!-- Téléphone -->
+                        <Label text="Téléphone:" GridPane.rowIndex="8" GridPane.columnIndex="0" styleClass="form-label"/>
+                        <TextField fx:id="telephoneField" GridPane.rowIndex="8" GridPane.columnIndex="1" styleClass="form-field"/>
+                        <Label fx:id="telephoneError" styleClass="form-error" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+
+                        <!-- Service -->
+                        <Label text="Service associé:" GridPane.rowIndex="10" GridPane.columnIndex="0" styleClass="form-label"/>
+                        <ComboBox fx:id="serviceComboBox" promptText="Choisissez un service" GridPane.rowIndex="10" GridPane.columnIndex="1" styleClass="form-field"/>
+                        <Label fx:id="serviceError" styleClass="form-error" GridPane.rowIndex="11" GridPane.columnIndex="1"/>
+
+                        <!-- Date début -->
+                        <Label text="Date début:" GridPane.rowIndex="12" GridPane.columnIndex="0" styleClass="form-label"/>
+                        <DatePicker fx:id="startDatePicker" GridPane.rowIndex="12" GridPane.columnIndex="1" styleClass="form-field"/>
+                        <Label fx:id="startDateError" styleClass="form-error" GridPane.rowIndex="13" GridPane.columnIndex="1"/>
+
+                        <!-- Heure début -->
+                        <Label text="Heure début:" GridPane.rowIndex="14" GridPane.columnIndex="0" styleClass="form-label"/>
+                        <TextField fx:id="startHourField" promptText="Ex: 10:00" GridPane.rowIndex="14" GridPane.columnIndex="1" styleClass="form-field"/>
+                        <Label fx:id="startHourError" styleClass="form-error" GridPane.rowIndex="15" GridPane.columnIndex="1"/>
+
+                        <!-- Date fin -->
+                        <Label text="Date fin:" GridPane.rowIndex="16" GridPane.columnIndex="0" styleClass="form-label"/>
+                        <DatePicker fx:id="endDatePicker" GridPane.rowIndex="16" GridPane.columnIndex="1" styleClass="form-field"/>
+                        <Label fx:id="endDateError" styleClass="form-error" GridPane.rowIndex="17" GridPane.columnIndex="1"/>
+
+                        <!-- Heure fin -->
+                        <Label text="Heure fin:" GridPane.rowIndex="18" GridPane.columnIndex="0" styleClass="form-label"/>
+                        <TextField fx:id="endHourField" promptText="Ex: 11:00" GridPane.rowIndex="18" GridPane.columnIndex="1" styleClass="form-field"/>
+                        <Label fx:id="endHourError" styleClass="form-error" GridPane.rowIndex="19" GridPane.columnIndex="1"/>
+
+                        <!-- Boutons -->
+                        <HBox spacing="15" GridPane.rowIndex="20" GridPane.columnIndex="1" alignment="CENTER">
+                            <children>
+                                <Button text="Ajouter"
+                                        fx:id="ajouterButton"
+                                        styleClass="form-btn-submit"/>
+
+                                <Button text="Annuler"
+                                        fx:id="annulerButton"
+                                        styleClass="form-btn-cancel"/>
+
+                                <Button text="Accueil"
+                                        styleClass="form-btn-return"/>
+
+                                <Button text="Retour"
+                                        styleClass="form-btn-return"/>
+
+                                <Button text="Liste RDV"
+                                        styleClass="form-btn-return"/>
+
+                                <Button text="RDV Combined"
+                                        styleClass="form-btn-return"/>
+                            </children>
+                        </HBox>
+                    </GridPane>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </AnchorPane>
+</StackPane>

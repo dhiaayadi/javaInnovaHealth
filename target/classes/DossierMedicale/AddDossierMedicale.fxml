@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tn.esprit.controllers.DossierMedicale.AddDossierMedicaleController">
+
+    <top>
+        <HBox alignment="CENTER" style="-fx-background-color: #4a6baf; -fx-padding: 15;">
+            <Label style="-fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold;" text="Nouveau Dossier Médical">
+                <graphic>
+                    <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                        <Image url="@../../resources/medical_folder.png" />
+                    </ImageView>
+                </graphic>
+            </Label>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+            <VBox>
+                <!-- Form Content -->
+                <GridPane hgap="10" style="-fx-padding: 20;" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="30" />
+                        <ColumnConstraints percentWidth="70" />
+                    </columnConstraints>
+
+                    <!-- Date de création -->
+                    <Label text="Date de création*:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <DatePicker fx:id="dateField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <!-- Groupe sanguin -->
+                    <Label text="Groupe sanguin*:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <ComboBox fx:id="bloodGroupField" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String fx:value="A+" />
+                                <String fx:value="A-" />
+                                <String fx:value="B+" />
+                                <String fx:value="B-" />
+                                <String fx:value="AB+" />
+                                <String fx:value="AB-" />
+                                <String fx:value="O+" />
+                                <String fx:value="O-" />
+                            </FXCollections>
+                        </items>
+                    </ComboBox>
+
+                    <!-- Image -->
+                    <Label text="Image:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                        <HBox spacing="5">
+                            <Label fx:id="imageNameLabel" style="-fx-text-fill: #666;" text="No image selected" />
+                            <Button fx:id="browseBtn" text="Parcourir..." />
+                        </HBox>
+                        <ImageView fx:id="patientImageView" fitHeight="150" fitWidth="150" preserveRatio="true" />
+                    </VBox>
+
+                    <!-- Allergies -->
+                    <Label text="Allergies:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                    <TextArea fx:id="allergiesField" minHeight="54.0" prefHeight="54.0" style="-fx-min-height: 100;" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                    <!-- Antécédents médicaux -->
+                    <Label text="Antécédents médicaux:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                    <TextArea fx:id="antecedentsField" minHeight="64.0" prefHeight="64.0" style="-fx-min-height: 100;" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                    <!-- Traitements actuels -->
+                    <Label text="Traitements actuels:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                    <TextArea fx:id="traitementsField" minHeight="74.0" prefHeight="74.0" style="-fx-min-height: 100;" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                    <!-- Notes -->
+                    <Label text="Notes:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                    <TextArea fx:id="notesField" minHeight="62.0" prefHeight="62.0" style="-fx-min-height: 100;" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+
+                    <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints minHeight="150" />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                    </rowConstraints>
+                </GridPane>
+
+                <!-- Error message container -->
+
+
+                <!-- Buttons -->
+                <HBox alignment="CENTER_RIGHT" style="-fx-padding: 15 20 30 20; -fx-spacing: 10;">
+                    <Button fx:id="retourBtn" style="-fx-background-color: #4a6baf; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 15; -fx-background-radius: 5; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 1);" text="Retour">
+                        <graphic>
+                            <Label style="-fx-text-fill: white;" text="←" />
+                        </graphic>
+                    </Button>
+                    <HBox HBox.hgrow="ALWAYS" />
+                    <Button fx:id="cancelBtn" style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-padding: 10 15; -fx-background-radius: 5;" text="Annuler" />
+                    <Button fx:id="saveBtn" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 15; -fx-background-radius: 5;" text="Enregistrer" />
+                    <VBox fx:id="errorContainer" visible="true" managed="false"
+                          style="-fx-padding: 10; -fx-background-color: #ffeeee; -fx-border-color: #ffcccc; -fx-border-width: 1; -fx-border-radius: 5; -fx-margin: 10 20 10 20;">
+                        <!-- Error messages will be added dynamically -->
+                    </VBox>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

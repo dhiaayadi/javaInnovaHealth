@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Line?>
+
+<StackPane prefHeight="760" prefWidth="1233" stylesheets="@../styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="tn.esprit.controllers.reclamation.EditReclamationController">
+
+    <!-- Background Image Layer -->
+    <ImageView fitHeight="760" fitWidth="1233" preserveRatio="false">
+        <image>
+            <Image url="@../gui/img/homepage.jpg" />
+        </image>
+    </ImageView>
+
+    <!-- Main Layout Container -->
+    <AnchorPane prefHeight="760" prefWidth="1233">
+        <!-- Top Contact Bar -->
+        <HBox layoutY="0" prefHeight="30" prefWidth="1233" styleClass="top-bar">
+            <children>
+                <Label styleClass="top-bar-text" text="✉️ Aide@innovaHealth.com">
+                    <padding>
+                        <Insets left="50" />
+                    </padding>
+                </Label>
+                <Label styleClass="top-bar-text" text="📍 Address Ta-134/A, New York, USA" HBox.hgrow="ALWAYS">
+                    <padding>
+                        <Insets left="20" />
+                    </padding>
+                </Label>
+                <Label styleClass="top-bar-text" text="📞 Call Now: 823-4565-13456">
+                    <padding>
+                        <Insets right="50" />
+                    </padding>
+                </Label>
+            </children>
+        </HBox>
+
+        <!-- Header Section with Logo and Navigation -->
+        <HBox layoutY="30" prefHeight="80" prefWidth="1233" styleClass="header">
+            <children>
+                <!-- Logo -->
+                <HBox alignment="CENTER_LEFT">
+                    <padding>
+                        <Insets left="50" />
+                    </padding>
+                    <children>
+                        <Label styleClass="hospital-icon" text="🏥" />
+                        <Label styleClass="header-title" text="INNOVA HEALTH" />
+                    </children>
+                </HBox>
+
+                <!-- Navigation Menu -->
+                <HBox alignment="CENTER" spacing="10" styleClass="nav-bar-container" HBox.hgrow="ALWAYS">
+                    <padding>
+                        <Insets bottom="10" right="50" top="10" />
+                    </padding>
+                    <children>
+                        <Button fx:id="homeBtn" onAction="#goToHome" styleClass="nav-button" text="Home" />
+                        <Button styleClass="nav-button" text="Rendez-vous" />
+                        <Button styleClass="nav-button" text="Formations" />
+                        <Button styleClass="nav-button-active" text="Réclamation" />
+                        <Button styleClass="nav-button" text="Dossier Medical" />
+                        <Button styleClass="nav-button" text="Contact" />
+                        
+                        <!-- User Button -->
+                        <Button styleClass="user-button">
+                            <graphic>
+                                <Label styleClass="user-icon" text="👤" />
+                            </graphic>
+                        </Button>
+                    </children>
+                </HBox>
+            </children>
+        </HBox>
+
+        <!-- Main Content Section -->
+        <VBox alignment="TOP_CENTER" layoutX="150" layoutY="140" prefWidth="933" spacing="20"
+              style="-fx-background-color: rgba(255, 255, 255, 0.9); -fx-background-radius: 15; -fx-padding: 30; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 5);">
+            
+            <!-- Title Section -->
+            <VBox alignment="CENTER" spacing="10">
+                <HBox alignment="CENTER" spacing="15">
+                    <Line endX="40" startX="0" stroke="#4a6baf" strokeWidth="3" />
+                    <Label text="MODIFIER LA RÉCLAMATION" style="-fx-font-size: 14px; -fx-text-fill: #4a6baf; -fx-font-weight: bold;" />
+                    <Line endX="40" startX="0" stroke="#4a6baf" strokeWidth="3" />
+                </HBox>
+                <Label text="Formulaire de Modification" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1d255c;" />
+                <Label text="Modifiez les informations de votre réclamation" style="-fx-font-size: 16px; -fx-text-fill: #7f8c8d;" />
+            </VBox>
+
+            <Separator style="-fx-padding: 10 0 20 0;"/>
+
+            <GridPane hgap="20" vgap="20" alignment="CENTER">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="30"/>
+                    <ColumnConstraints percentWidth="70"/>
+                </columnConstraints>
+
+                <!-- Row 1: Name -->
+                <Label text="Nom:" GridPane.rowIndex="0" GridPane.columnIndex="0" 
+                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1d255c;"/>
+                <TextField fx:id="nameField" GridPane.rowIndex="0" GridPane.columnIndex="1" 
+                          style="-fx-background-radius: 5; -fx-padding: 10; -fx-font-size: 14px;"/>
+
+                <!-- Row 2: Type -->
+                <Label text="Type:" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1d255c;"/>
+                <ComboBox fx:id="typeCombo" GridPane.rowIndex="1" GridPane.columnIndex="1" 
+                         style="-fx-background-radius: 5; -fx-padding: 8; -fx-font-size: 14px;" prefWidth="200"/>
+
+                <!-- Row 3: Submission Date -->
+                <Label text="Date de soumission:" GridPane.rowIndex="2" GridPane.columnIndex="0"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1d255c;"/>
+                <DatePicker fx:id="submissionDatePicker" GridPane.rowIndex="2" GridPane.columnIndex="1"
+                            style="-fx-background-radius: 5; -fx-font-size: 14px;"/>
+
+                <!-- Row 4: Resolution Status -->
+                <Label text="Résolu:" GridPane.rowIndex="3" GridPane.columnIndex="0"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1d255c;"/>
+                <HBox spacing="15" GridPane.rowIndex="3" GridPane.columnIndex="1" alignment="CENTER_LEFT">
+                    <CheckBox fx:id="resolvedCheck" text="Marquer comme résolu" 
+                              style="-fx-font-size: 14px; -fx-text-fill: #1d255c;"/>
+                    <DatePicker fx:id="resolutionDatePicker" disable="true" 
+                                style="-fx-background-radius: 5; -fx-font-size: 14px;"/>
+                </HBox>
+
+                <!-- Row 5: Image -->
+                <Label text="Image:" GridPane.rowIndex="4" GridPane.columnIndex="0"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1d255c;"/>
+                <HBox spacing="15" GridPane.rowIndex="4" GridPane.columnIndex="1" alignment="CENTER_LEFT">
+                    <Label fx:id="imageLabel" text="Aucune image sélectionnée" style="-fx-text-fill: #7f8c8d; -fx-font-size: 14px;"/>
+                    <Button fx:id="browseBtn" text="Parcourir..." 
+                            style="-fx-background-color: #4a6baf; -fx-text-fill: white; -fx-font-size: 14px; -fx-background-radius: 5;"/>
+                </HBox>
+
+                <!-- Row 6: Comment -->
+                <Label text="Commentaire:" GridPane.rowIndex="5" GridPane.columnIndex="0"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1d255c;"/>
+                <TextArea fx:id="commentaireArea" promptText="Entrez les détails de votre réclamation..."
+                         style="-fx-wrap-text: true; -fx-pref-height: 150; -fx-font-size: 14px; -fx-background-radius: 5;"
+                         GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <!-- Buttons -->
+            <HBox spacing="20" alignment="CENTER" style="-fx-padding: 20 0 0 0;">
+                <Button fx:id="backBtn" text="Retour" onAction="#goToIndex"
+                        style="-fx-background-color: #607d8b; -fx-text-fill: white; -fx-min-width: 120; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 5;"/>
+                <Button fx:id="cancelBtn" text="Annuler" 
+                        style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-min-width: 120; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 5;"/>
+                <Button fx:id="saveBtn" text="Enregistrer" 
+                        style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-min-width: 120; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 5;"/>
+            </HBox>
+        </VBox>
+    </AnchorPane>
+</StackPane>

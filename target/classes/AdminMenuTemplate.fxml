@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<BorderPane xmlns="http://javafx.com/javafx/23.0.1" 
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.AdminMenuTemplateController"
+            prefHeight="810.0" prefWidth="1315.0">
+    
+    <stylesheets>
+        <URL value="@style.css"/>
+    </stylesheets>
+    
+    <left>
+        <!-- Include the AdminMenu component -->
+        <fx:include source="AdminMenu.fxml" fx:id="adminMenu"/>
+    </left>
+    
+    <center>
+        <!-- Content area to be filled by specific pages -->
+        <StackPane fx:id="contentArea" style="-fx-background-color: #f5f5f5;">
+            <Label text="Select an option from the menu" style="-fx-font-size: 24px; -fx-text-fill: #888888;"/>
+        </StackPane>
+    </center>
+</BorderPane> 

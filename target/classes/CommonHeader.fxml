@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<HBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="tn.esprit.controllers.CommonHeaderController"
+      style="-fx-background-color: #4a6baf; -fx-padding: 15; -fx-spacing: 20;"
+      alignment="CENTER_LEFT">
+
+    <Label text="Medical Management System"
+           style="-fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold;"/>
+
+    <HBox spacing="15" style="-fx-padding: 0 0 0 30;">
+        <Button text="Dossiers Médicaux"
+                style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-weight: bold;"
+                onAction="#goToDossiers"/>
+
+        <Button text="Réclamations"
+                style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-weight: bold;"
+                onAction="#goToReclamations"/>
+    </HBox>
+
+    <Region HBox.hgrow="ALWAYS"/>
+
+    <Label fx:id="userLabel" style="-fx-text-fill: white;"/>
+</HBox>

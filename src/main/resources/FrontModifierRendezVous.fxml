@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/23.0.1"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="controller.FrontModifierRendezVousController"
+           prefWidth="1233" prefHeight="760">
+
+    <children>
+        <ImageView fitWidth="1233" fitHeight="760" preserveRatio="false">
+            <image>
+                <Image url="@bgfront.jpg"/>
+            </image>
+        </ImageView>
+
+        <VBox spacing="30" alignment="TOP_CENTER" style="-fx-padding: 40;">
+            <Label text="Modifier un Rendez-vous"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1d255c;" />
+
+            <GridPane hgap="15" vgap="12" alignment="CENTER"
+                      style="-fx-background-color: rgba(255,255,255,0.95); -fx-background-radius: 12; -fx-padding: 30;">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="160" halignment="RIGHT"/>
+                    <ColumnConstraints minWidth="300"/>
+                </columnConstraints>
+
+                <Label text="Nom client:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="nomClientField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Titre:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="titleField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Lieu:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="lieuField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Adresse:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="adresseField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Téléphone:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="telephoneField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <Label text="Date début:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="startDatePicker" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                <Label text="Heure début:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                <TextField fx:id="startHourField" GridPane.rowIndex="6" GridPane.columnIndex="1" promptText="HH:mm"/>
+
+                <Label text="Date fin:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="endDatePicker" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+                <Label text="Heure fin:" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+                <TextField fx:id="endHourField" GridPane.rowIndex="8" GridPane.columnIndex="1" promptText="HH:mm"/>
+
+                <Button text="Enregistrer"
+                        fx:id="btnModifier"
+                        onAction="#handleUpdate"
+                        GridPane.rowIndex="9" GridPane.columnIndex="1"
+                        GridPane.halignment="CENTER"/>
+                
+                <HBox spacing="10" GridPane.rowIndex="10" GridPane.columnIndex="1" GridPane.halignment="CENTER">
+                    <Button text="Accueil" onAction="#goHome" styleClass="nav-button" />
+                    <Button text="Form RDV" onAction="#navigateToFormRendezVous" styleClass="nav-button" />
+                    <Button text="Liste RDV" onAction="#navigateToFrontRendezVousList" styleClass="nav-button" />
+                    <Button text="Services" onAction="#navigateToFrontRendez" styleClass="nav-button" />
+                    <Button text="RDV Combined" onAction="#navigateToFrontRendezVousCombined" styleClass="nav-button" />
+                </HBox>
+            </GridPane>
+        </VBox>
+    </children>
+</StackPane>

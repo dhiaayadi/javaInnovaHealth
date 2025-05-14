@@ -64,7 +64,7 @@ public class AjouterSponsorController {
     @FXML private Button gestionOffreBtn;
     @FXML private VBox gestionOffreSubMenu;
     private Button dashboardBtn;
-    private Button homeBtn;
+
     private Button offresBtn;
     private Button sponsorsBtn;
     private Button commandesSubBtn;
@@ -333,11 +333,9 @@ public class AjouterSponsorController {
         dashboardBtn.setPrefHeight(53.0);
         dashboardBtn.setPrefWidth(460.0);
         dashboardBtn.getStyleClass().add("nav-btn");
+        dashboardBtn.setOnAction(this::afficherDashboard);
 
-        homeBtn = new Button("  Home");
-        homeBtn.setPrefHeight(53.0);
-        homeBtn.setPrefWidth(460.0);
-        homeBtn.getStyleClass().add("nav-btn");
+
 
         offresBtn = new Button("  Offres");
         offresBtn.setPrefHeight(53.0);
@@ -362,7 +360,29 @@ public class AjouterSponsorController {
         statistiquesBtn.getStyleClass().add("nav-btn");
         statistiquesBtn.setOnAction(this::afficherStatistiques);
 
-        gestionOffreSubMenu.getChildren().addAll(dashboardBtn, homeBtn, offresBtn, sponsorsBtn, commandesSubBtn, statistiquesBtn);
+        gestionOffreSubMenu.getChildren().addAll(dashboardBtn, offresBtn, sponsorsBtn, commandesSubBtn, statistiquesBtn);
+    }
+    @FXML
+    public void afficherDashboard(ActionEvent event) {
+        try {
+            Node source = (Node) event.getSource();
+            Stage stage = (Stage) source.getScene().getWindow();
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/main_dashboard.fxml"));
+            Parent root = loader.load();
+
+            Scene scene = stage.getScene();
+            if (scene == null) {
+                scene = new Scene(root);
+                stage.setScene(scene);
+            } else {
+                scene.setRoot(root);
+            }
+
+            stage.show();
+        } catch (Exception e) {
+            afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Impossible de revenir à la page des offres: " + e.getMessage());
+        }
     }
 
     @FXML

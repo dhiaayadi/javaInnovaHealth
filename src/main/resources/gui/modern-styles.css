@@ -1,0 +1,224 @@
+/* Base Styles */
+.root {
+    -fx-font-family: "Segoe UI", "Roboto", sans-serif;
+    -fx-background-color: white;
+}
+
+/* Top Bar Styles */
+.top-bar {
+    -fx-background-color: #1e3a8a; /* Dark Blue */
+    -fx-alignment: center;
+    -fx-padding: 6 0;
+}
+
+.top-bar-text {
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: normal;
+    -fx-opacity: 0.95;
+}
+
+/* Header Styles */
+.header {
+    -fx-background-color: white;
+    -fx-padding: 8 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 4, 0, 0, 4);
+}
+
+.logo-container {
+    -fx-padding: 0 0 0 20;
+}
+
+.logo-image {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 2, 0, 0, 1);
+}
+
+.logo-text {
+    -fx-text-fill: #1e3a8a;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI", "Roboto", sans-serif;
+}
+
+/* Navigation Bar */
+.nav-container {
+    -fx-alignment: center;
+    -fx-padding: 0 10 0 0;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #334155;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-padding: 10 16;
+    -fx-cursor: hand;
+    -fx-alignment: center;
+}
+
+.nav-button:hover {
+    -fx-text-fill: #e11d48; /* Highlight color */
+}
+
+.active-nav {
+    -fx-text-fill: #e11d48 !important;
+    -fx-underline: true;
+}
+
+/* User Menu */
+.user-button {
+    -fx-background-color: transparent;
+    -fx-padding: 8;
+    -fx-cursor: hand;
+}
+
+.user-icon {
+    -fx-font-size: 16px;
+}
+
+/* Main Banner */
+.main-banner {
+    -fx-background-color: linear-gradient(to right, rgba(255,255,255,0.92), rgba(255,255,255,0.6));
+    -fx-background-radius: 10;
+    -fx-padding: 30 40;
+    -fx-spacing: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);
+    -fx-max-width: 600;
+}
+
+.banner-title-box {
+    -fx-spacing: 5;
+}
+
+.banner-subtitle {
+    -fx-font-size: 16px;
+    -fx-text-fill: #e11d48;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 5 0;
+}
+
+.banner-title {
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e3a8a;
+    -fx-line-height: 1.2;
+}
+
+.banner-desc {
+    -fx-font-size: 15px;
+    -fx-text-fill: #475569;
+    -fx-wrap-text: true;
+    -fx-line-height: 1.5;
+    -fx-padding: 10 0;
+}
+
+/* Appointment Button */
+.make-appointment-button {
+    -fx-background-color: #e11d48;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 12 20;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-background-radius: 5;
+}
+
+.make-appointment-button:hover {
+    -fx-background-color: #be123c;
+    -fx-effect: dropshadow(gaussian, rgba(225,29,72,0.4), 6, 0, 0, 0);
+}
+
+/* Formation Cards Section */
+.formations-section {
+    -fx-padding: 60 0 0 0;
+    -fx-spacing: 20;
+    -fx-alignment: center;
+}
+
+.section-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e3a8a;
+    -fx-alignment: center;
+}
+
+.formation-cards-container {
+    -fx-spacing: 20;
+    -fx-alignment: center;
+    -fx-padding: 20 0;
+}
+
+.formation-card {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 0);
+    -fx-padding: 20;
+    -fx-min-width: 250;
+    -fx-max-width: 250;
+    -fx-spacing: 10;
+}
+
+.formation-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e3a8a;
+}
+
+.formation-date-container {
+    -fx-spacing: 4;
+}
+
+.formation-date-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #64748b;
+}
+
+.formation-date {
+    -fx-font-size: 13px;
+    -fx-text-fill: #64748b;
+}
+
+.formation-location-container {
+    -fx-spacing: 4;
+}
+
+.formation-location-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #64748b;
+}
+
+.formation-location {
+    -fx-font-size: 13px;
+    -fx-text-fill: #64748b;
+}
+
+.formation-price-container {
+    -fx-spacing: 4;
+}
+
+.formation-price-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #64748b;
+}
+
+.formation-price {
+    -fx-font-size: 13px;
+    -fx-text-fill: #64748b;
+}
+
+.formation-register-button {
+    -fx-background-color: #f1f5f9;
+    -fx-text-fill: #1e3a8a;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+    -fx-background-radius: 5;
+}
+
+.formation-register-button:hover {
+    -fx-background-color: #e2e8f0;
+} 

@@ -37,7 +37,7 @@ public class ListeCommandeController implements Initializable {
     @FXML private Button gestionOffreBtn; // Nouveau bouton
     @FXML private VBox gestionOffreSubMenu; // Conteneur pour le sous-menu
     private Button dashboardBtn; // Bouton déplacé dans le sous-menu
-    private Button homeBtn;
+
     private Button offresBtn;
     private Button sponsorsBtn;
     private Button commandesBtn;
@@ -85,13 +85,8 @@ public class ListeCommandeController implements Initializable {
         dashboardBtn.setPrefHeight(53.0);
         dashboardBtn.setPrefWidth(460.0);
         dashboardBtn.getStyleClass().add("nav-btn");
-        dashboardBtn.setOnAction(this::showDashboard);
+        dashboardBtn.setOnAction(this::afficherDashboard);
 
-        homeBtn = new Button("  Home");
-        homeBtn.setPrefHeight(53.0);
-        homeBtn.setPrefWidth(460.0);
-        homeBtn.getStyleClass().add("nav-btn");
-        homeBtn.setOnAction(this::showHome);
 
         offresBtn = new Button("  Offres");
         offresBtn.setPrefHeight(53.0);
@@ -118,7 +113,7 @@ public class ListeCommandeController implements Initializable {
         statistiquesBtn.setOnAction(this::afficherStatistiques);
 
         // Ajouter les boutons au sous-menu
-        gestionOffreSubMenu.getChildren().addAll(dashboardBtn, homeBtn, offresBtn, sponsorsBtn, commandesBtn, statistiquesBtn);
+        gestionOffreSubMenu.getChildren().addAll(dashboardBtn, offresBtn, sponsorsBtn, commandesBtn, statistiquesBtn);
     }
 
     // Nouvelle méthode pour afficher/masquer le sous-menu
@@ -261,19 +256,29 @@ public class ListeCommandeController implements Initializable {
         }
     }
 
-    private void showDashboard(ActionEvent event) {
-        if (offresPane != null && commandesPane != null) {
-            offresPane.setVisible(false);
-            commandesPane.setVisible(false);
+    @FXML
+    public void afficherDashboard(ActionEvent event) {
+        try {
+            Node source = (Node) event.getSource();
+            Stage stage = (Stage) source.getScene().getWindow();
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/main_dashboard.fxml"));
+            Parent root = loader.load();
+
+            Scene scene = stage.getScene();
+            if (scene == null) {
+                scene = new Scene(root);
+                stage.setScene(scene);
+            } else {
+                scene.setRoot(root);
+            }
+
+            stage.show();
+        } catch (Exception e) {
+            showAlert(Alert.AlertType.ERROR, "Erreur", "Impossible de revenir à la page des offres: " + e.getMessage());
         }
     }
 
-    private void showHome(ActionEvent event) {
-        if (offresPane != null && commandesPane != null) {
-            offresPane.setVisible(false);
-            commandesPane.setVisible(false);
-        }
-    }
 
     private void showCommandes(ActionEvent event) {
         if (offresPane != null && commandesPane != null) {

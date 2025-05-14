@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Carte Interactive</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+        #map {
+            height: 100%;
+            width: 100%;
+            background: #f8f9fa;
+        }
+        .map-info {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            z-index: 1000;
+            background: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.2);
+            font-family: Arial;
+            font-size: 14px;
+            max-width: 80%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    </style>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin="">
+</head>
+<body>
+<div id="map"></div>
+<div id="info" class="map-info">Cliquez sur la carte pour sélectionner une localisation</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""></script>
+<script>
+    // Configuration
+    const DEFAULT_LOCATION = [36.8065, 10.1815];
+    const DEFAULT_ZOOM = 13;
+    const OSM_TILES = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+    const OSM_ATTRIBUTION = '© OpenStreetMap';
+
+    // Initialisation
+    const map = L.map('map').setView(DEFAULT_LOCATION, DEFAULT_ZOOM);
+    L.tileLayer(OSM_TILES, {
+        attribution: OSM_ATTRIBUTION,
+        maxZoom: 19
+    }).addTo(map);
+
+    let marker;
+    const infoPanel = document.getElementById('info');
+
+    // Gestion du clic
+    map.on('click', function(e) {
+        updateLocation(e.latlng.lat, e.latlng.lng);
+    });
+
+    function updateLocation(lat, lng) {
+        // Mise à jour du marqueur
+        if (marker) map.removeLayer(marker);
+        marker = L.marker([lat, lng]).addTo(map);
+
+        // Centrer la carte
+        map.setView([lat, lng], map.getZoom());
+
+        // Récupération de l'adresse
+        getAddress(lat, lng);
+    }
+
+    function getAddress(lat, lng) {
+        const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`;
+
+        fetch(url, {
+            headers: {
+                'User-Agent': 'NovenaHealthApp/1.0',
+                'Accept': 'application/json'
+            }
+        })
+            .then(response => response.json())
+            .then(data => {
+                const fullAddress = data.display_name || "Adresse non spécifiée";
+                infoPanel.textContent = fullAddress; // Afficher l'adresse complète
+                window.alert(`location:${lat},${lng},${encodeURIComponent(fullAddress)}`);
+            })
+            .catch(error => {
+                console.error("Erreur de géocodage:", error);
+                infoPanel.textContent = "Localisation sélectionnée";
+                window.alert(`location:${lat},${lng},Localisation sélectionnée`);
+            });
+    }
+    function formatAddress(fullAddress) {
+        // Formatage pour l'affichage (40 caractères max)
+        if (fullAddress.length > 40) {
+            return fullAddress.substring(0, 40).trim() + "...";
+        }
+        return fullAddress;
+    }
+</script>
+</body>
+</html>

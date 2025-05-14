@@ -1,72 +1,84 @@
 /* Base Styles */
 .root {
     -fx-font-family: "Arial", sans-serif;
+    -primary-color: #1e3a8a; /* Bleu foncé */
+    -accent-color: #ef4444; /* Rouge */
+    -text-color: #4b5563; /* Gris pour le texte */
+    -background-light: #f3f4f6; /* Gris clair */
+    -white: #ffffff;
+    -hover-darken: #dc2626; /* Rouge plus foncé pour survol */
 }
 
-/* Top Bar Styles */
+/* ===================== Top Bar Styles ===================== */
 .top-bar {
-    -fx-background-color: #1e3a8a; /* Dark blue */
+    -fx-background-color: -primary-color; /* Dark blue */
     -fx-alignment: center;
+    -fx-padding: 8px 0;
 }
 
 .top-bar-text {
-    -fx-text-fill: white;
+    -fx-text-fill: -white;
     -fx-font-size: 12px;
     -fx-font-weight: 500;
+    -fx-padding: 0 20px;
     -fx-transition: -fx-text-fill 0.3s;
 }
 
-/* Header Styles */
+/* ===================== Header Styles ===================== */
 .header {
-    -fx-background-color: white;
+    -fx-background-color: -white;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 0);
+    -fx-padding: 10px 0;
 }
 
 .hospital-icon {
-    -fx-font-size: 24px;
-    -fx-text-fill: #ef4444; /* Red */
+    -fx-font-size: 28px;
+    -fx-text-fill: -accent-color; /* Red */
 }
 
 .header-title {
-    -fx-text-fill: #1e3a8a; /* Dark blue */
-    -fx-font-size: 24px;
+    -fx-text-fill: -primary-color; /* Dark blue */
+    -fx-font-size: 26px;
     -fx-font-weight: bold;
-    -fx-padding: 0 0 0 8px;
+    -fx-padding: 0 0 0 10px;
 }
 
-/* Navigation Bar Background */
+/* ===================== Navigation Bar ===================== */
 .nav-bar-container {
-    -fx-background-color: #f3f4f6; /* Light gray background */
-    -fx-padding: 0 50px 0 0;
+    -fx-background-color: transparent;
+    -fx-padding: 0 40px 0 0;
+    -fx-alignment: center-right;
 }
 
 .nav-button {
     -fx-background-color: transparent;
-    -fx-text-fill: #4b5563; /* Gray */
+    -fx-text-fill: -text-color; /* Gray */
+    -fx-font-size: 14px;
     -fx-font-weight: 600;
     -fx-padding: 8px 16px;
     -fx-cursor: hand;
-    -fx-border-radius: 20px;
     -fx-background-radius: 20px;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0), 0, 0, 0, 0);
     -fx-transition: -fx-background-color 0.3s, -fx-text-fill 0.3s, -fx-effect 0.3s;
 }
 
 .nav-button:hover {
-    -fx-text-fill: #1e3a8a; /* Dark blue */
-    -fx-background-color: #e5e7eb; /* Light gray hover */
+    -fx-text-fill: -primary-color; /* Dark blue */
+    -fx-background-color: -background-light; /* Light gray hover */
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);
 }
 
 .active-nav {
-    -fx-text-fill: white !important;
-    -fx-background-color: #ef4444 !important; /* Red background for active */
+    -fx-text-fill: -white !important;
+    -fx-background-color: -accent-color !important; /* Red background for active */
     -fx-effect: dropshadow(gaussian, rgba(239,68,68,0.3), 5, 0, 0, 2) !important;
 }
 
-/* Content Container Styles */
+/* ===================== Content Container ===================== */
 .content-container {
     -fx-alignment: top-left;
+    -fx-max-width: 600px;
 }
 
 .tagline-container {
@@ -74,60 +86,66 @@
 }
 
 .tagline-line {
-    -fx-stroke: #ef4444; /* Red */
-    -fx-stroke-width: 2;
+    -fx-stroke: -accent-color; /* Red */
+    -fx-stroke-width: 3;
 }
 
 .tagline {
-    -fx-text-fill: #1e3a8a; /* Dark blue */
+    -fx-text-fill: -primary-color; /* Dark blue */
     -fx-font-weight: 600;
     -fx-font-size: 14px;
 }
 
 .main-title {
-    -fx-text-fill: #1e3a8a; /* Dark blue */
+    -fx-text-fill: -primary-color; /* Dark blue */
     -fx-font-size: 48px;
     -fx-font-weight: bold;
 }
 
 .description {
-    -fx-text-fill: #4b5563; /* Gray */
+    -fx-text: -xt-color; /* Gray */
     -fx-font-size: 16px;
+    -fx-line-spacing: 2px;
 }
 
-/* User Button and Menu Styles */
+/* ===================== User Button and Menu ===================== */
 .user-button {
     -fx-background-color: transparent;
     -fx-border-radius: 50%;
     -fx-background-radius: 50%;
-    -fx-padding: 5px;
+    -fx-padding: 8px;
     -fx-cursor: hand;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0), 0, 0, 0, 0);
     -fx-transition: -fx-background-color 0.3s;
 }
 
 .user-button:hover {
-    -fx-background-color: #e5e7eb;
+    -fx-background-color: -background-light;
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
 }
 
 .user-icon {
-    -fx-font-size: 20px;
+    -fx-font-size: 22px;
+    -fx-text-fill: -text-color;
 }
 
 .user-menu {
-    -fx-background-color: white;
+    -fx-background-color: -white;
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);
-    -fx-padding: 5px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0, 0, 2);
+    -fx-padding: 8px;
     -fx-spacing: 5px;
+    -fx-border-color: #d1d5db;
+    -fx-border-width: 1;
 }
 
 .user-menu-button {
     -fx-background-color: transparent;
-    -fx-text-fill: #4b5563;
+    -fx-text-fill: -text-color;
     -fx-font-size: 12px;
-    -fx-padding: 5px 10px;
+    -fx-padding: 6px 12px;
     -fx-alignment: center-left;
     -fx-cursor: hand;
     -fx-border-radius: 3px;
@@ -136,18 +154,18 @@
 }
 
 .user-menu-button:hover {
-    -fx-background-color: #f3f4f6;
-    -fx-text-fill: #1e3a8a;
+    -fx-background-color: -background-light;
+    -fx-text-fill: -primary-color;
 }
 
-/* Cart Button and Badge Styles */
+/* ===================== Cart Button and Badge ===================== */
 .cart-button {
     -fx-background-color: linear-gradient(to right, #1e90ff, #4682b4); /* Gradient blue */
     -fx-background-radius: 25px;
     -fx-padding: 10px 20px;
     -fx-cursor: hand;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 5);
-    -fx-border-color: #ffffff;
+    -fx-border-color: -white;
     -fx-border-width: 1px;
     -fx-border-radius: 25px;
     -fx-transition: -fx-background-color 0.3s, -fx-effect 0.3s;
@@ -160,18 +178,18 @@
 
 .cart-icon {
     -fx-font-size: 16px;
-    -fx-text-fill: white;
+    -fx-text-fill: -white;
 }
 
 .cart-label {
     -fx-font-size: 14px;
-    -fx-text-fill: white;
+    -fx-text-fill: -white;
     -fx-font-weight: bold;
 }
 
 .cart-badge {
-    -fx-background-color: #ef4444; /* Red */
-    -fx-text-fill: white;
+    -fx-background-color: -accent-color; /* Red */
+    -fx-text-fill: -white;
     -fx-font-size: 14px;
     -fx-font-weight: bold;
     -fx-alignment: center;
@@ -182,17 +200,17 @@
     -fx-translate-y: -15px;
 }
 
-/* Checkout Button Styles */
+/* ===================== Checkout Styles ===================== */
 .checkout-button {
     -fx-background-color: #28a745; /* Green */
     -fx-background-radius: 25px;
-    -fx-text-fill: white;
+    -fx-text-fill: -white;
     -fx-font-size: 14px;
     -fx-font-weight: bold;
     -fx-padding: 10px 20px;
     -fx-cursor: hand;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 5);
-    -fx-border-color: #ffffff;
+    -fx-border-color: -white;
     -fx-border-width: 1px;
     -fx-border-radius: 25px;
     -fx-transition: -fx-background-color 0.3s, -fx-effect 0.3s;
@@ -203,9 +221,8 @@
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0, 0, 8);
 }
 
-/* Checkout Dialog Styles */
 .checkout-dynamic-dialog {
-    -fx-background-color: #ffffff;
+    -fx-background-color: -white;
     -fx-background-radius: 15px;
     -fx-border-radius: 15px;
     -fx-border-color: #d1d5db; /* Light gray */
@@ -215,7 +232,7 @@
 
 .checkout-header {
     -fx-font-size: 22px;
-    -fx-text-fill: #1e3a8a;
+    -fx-text-fill: -primary-color;
     -fx-font-weight: bold;
     -fx-border-color: transparent transparent #d1d5db transparent;
     -fx-border-width: 0 0 1px 0;
@@ -239,7 +256,7 @@
 
 .checkout-header-label {
     -fx-font-size: 14px;
-    -fx-text-fill: #1e3a8a;
+    -fx-text-fill: -primary-color;
     -fx-font-weight: bold;
 }
 
@@ -266,7 +283,7 @@
 
 .checkout-item-quantity {
     -fx-font-size: 14px;
-    -fx-text-fill: #1e3a8a; /* Dark blue for contrast */
+    -fx-text-fill: -primary-color; /* Dark blue for contrast */
     -fx-font-weight: bold;
 }
 
@@ -277,8 +294,8 @@
 }
 
 .checkout-decrease-button {
-    -fx-background-color: #ef4444; /* Red */
-    -fx-text-fill: white;
+    -fx-background-color: -accent-color; /* Red */
+    -fx-text-fill: -white;
     -fx-font-size: 14px;
     -fx-font-weight: bold;
     -fx-min-width: 32px;
@@ -290,14 +307,14 @@
 }
 
 .checkout-decrease-button:hover {
-    -fx-background-color: #dc2626; /* Darker red */
+    -fx-background-color: -hover-darken; /* Darker red */
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 3);
 }
 
 .checkout-button-icon {
     -fx-font-family: "FontAwesome";
     -fx-font-size: 14px;
-    -fx-text-fill: white;
+    -fx-text-fill: -white;
 }
 
 .checkout-empty-label {
@@ -310,7 +327,7 @@
 
 .checkout-total-label {
     -fx-font-size: 16px;
-    -fx-text-fill: #1e3a8a;
+    -fx-text-fill: -primary-color;
     -fx-font-weight: bold;
     -fx-padding: 5px 0;
 }
@@ -328,8 +345,8 @@
 }
 
 .checkout-clear-button {
-    -fx-background-color: #ef4444; /* Red */
-    -fx-text-fill: white;
+    -fx-background-color: -accent-color; /* Red */
+    -fx-text-fill: -white;
     -fx-font-size: 14px;
     -fx-font-weight: bold;
     -fx-padding: 10px 20px;
@@ -340,13 +357,13 @@
 }
 
 .checkout-clear-button:hover {
-    -fx-background-color: #dc2626; /* Darker red */
+    -fx-background-color: -hover-darken; /* Darker red */
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 3);
 }
 
 .checkout-proceed-button {
     -fx-background-color: #28a745; /* Green */
-    -fx-text-fill: white;
+    -fx-text-fill: -white;
     -fx-font-size: 14px;
     -fx-font-weight: bold;
     -fx-padding: 10px 20px;
@@ -361,16 +378,17 @@
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 3);
 }
 
-/* Offer Card Styles */
+/* ===================== Offer Card Styles ===================== */
 .offer-card {
-    -fx-background-color: #ffffff;
-    -fx-background-radius: 15;
+    -fx-background-color: -white;
+    -fx-background-radius: 10;
     -fx-padding: 15;
     -fx-border-color: #e0e0e0;
-    -fx-border-radius: 15;
+    -fx-border-radius: 10;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);
     -fx-transition: -fx-effect 0.3s;
-    -fx-alignment: center; /* Center the card content */
+    -fx-alignment: center;
+    -fx-cursor: hand;
 }
 
 .offer-card:hover {
@@ -379,17 +397,18 @@
 
 .offer-image {
     -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 3, 0, 0, 1);
 }
 
 .offer-title {
     -fx-font-family: "Arial";
     -fx-font-weight: bold;
     -fx-font-size: 16px;
-    -fx-text-fill: #1e3a8a; /* Dark blue */
+    -fx-text-fill: -primary-color; /* Dark blue */
 }
 
 .detail-label {
-    -fx-text-fill: #4b5563; /* Gray */
+    -fx-text-fill: -text-color; /* Gray */
     -fx-font-size: 14px;
     -fx-font-weight: bold;
 }
@@ -399,36 +418,27 @@
     -fx-font-size: 14px;
 }
 
-/* Center the GridPane children */
-.grid-pane .vbox {
-    -fx-alignment: center;
-}
-
 .details-button {
-    -fx-background-color: #ef4444; /* Red */
-    -fx-text-fill: white;
-    -fx-font-weight: 600;
+    -fx-background-color: -primary-color;
+    -fx-text-fill: -white;
+    -fx-font-weight: bold;
     -fx-font-size: 14px;
-    -fx-padding: 10px 20px;
-    -fx-background-radius: 5;
+    -fx-padding: 8px 20px;
+    -fx-background-radius: 20;
     -fx-cursor: hand;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 3, 0, 0, 1);
     -fx-transition: -fx-background-color 0.3s, -fx-effect 0.3s;
 }
 
 .details-button:hover {
-    -fx-background-color: #dc2626; /* Darker red */
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 3);
+    -fx-background-color: #1d4ed8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 5, 0, 0, 1);
 }
 
-/* ScrollPane Styles */
-.scroll-pane {
-    -fx-background: transparent;
-    -fx-border-color: transparent;
-}
+/* ===================== Appointment Button ===================== */
 .appointment-button {
-    -fx-background-color: #ef4444; /* Red */
-    -fx-text-fill: white;
+    -fx-background-color: -accent-color; /* Red */
+    -fx-text-fill: -white;
     -fx-font-weight: 600;
     -fx-font-size: 14px;
     -fx-padding: 12px 24px;
@@ -439,10 +449,17 @@
 }
 
 .appointment-button:hover {
-    -fx-background-color: #dc2626; /* Darker red */
+    -fx-background-color: -hover-darken; /* Darker red */
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 3);
 }
-/* Ajoutez ces styles pour la carte */
+
+.button-arrow {
+    -fx-text-fill: -white;
+    -fx-font-size: 16px;
+    -fx-padding: 0 0 0 8px;
+}
+
+/* ===================== Map Styles ===================== */
 .map-container {
     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);
     -fx-border-radius: 5px;
@@ -455,100 +472,13 @@
     -fx-background-radius: 5px;
 }
 
-/* Style pour le marqueur sur la carte */
 .world-map-view .location {
-    -fx-fill: #ef4444;
-    -fx-stroke: white;
+    -fx-fill: -accent-color;
+    -fx-stroke: -white;
     -fx-stroke-width: 1.5;
 }
-/* Animations */
-@keyframes pulse {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.1); }
-    100% { transform: scale(1); }
-}
 
-/* Styles pour les cartes d'offres */
-.offer-card {
-    -fx-background-color: #ffffff;
-    -fx-background-radius: 10;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 0);
-    -fx-padding: 15;
-    -fx-cursor: hand;
-    -fx-transition: all 0.3s ease;
-}
-
-.offer-card:hover {
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 0);
-}
-
-.offer-image {
-    -fx-background-radius: 8 8 0 0;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 3, 0, 0, 1);
-}
-
-.details-button {
-    -fx-background-color: #1e3a8a;
-    -fx-background-radius: 20;
-    -fx-padding: 8 20;
-    -fx-text-fill: white;
-    -fx-font-weight: bold;
-    -fx-cursor: hand;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 3, 0, 0, 1);
-}
-
-.details-button:hover {
-    -fx-background-color: #1d4ed8;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 5, 0, 0, 1);
-}
-
-/* Badge du panier */
-.cart-badge {
-    -fx-background-color: #ef4444;
-    -fx-background-radius: 50%;
-    -fx-text-fill: white;
-    -fx-font-size: 12px;
-    -fx-font-weight: bold;
-    -fx-padding: 3 6;
-    -fx-min-width: 20;
-    -fx-min-height: 20;
-    -fx-alignment: center;
-}
-
-/* Confirmation d'ajout au panier */
-.confirmation-label {
-    -fx-text-fill: #10b981;
-    -fx-font-weight: bold;
-    -fx-font-size: 12px;
-    -fx-background-color: rgba(255,255,255,0.9);
-    -fx-background-radius: 10;
-    -fx-padding: 2 8;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 2, 0, 0, 0);
-}
-
-/* Menu utilisateur */
-.user-menu {
-    -fx-background-color: white;
-    -fx-background-radius: 5;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 0);
-    -fx-padding: 10;
-    -fx-spacing: 5;
-}
-
-.user-menu-button {
-    -fx-background-color: transparent;
-    -fx-text-fill: #4b5563;
-    -fx-font-size: 14px;
-    -fx-padding: 5 10;
-    -fx-alignment: center-left;
-    -fx-cursor: hand;
-}
-
-.user-menu-button:hover {
-    -fx-text-fill: #1e3a8a;
-    -fx-background-color: #f3f4f6;
-}
-/* Recommendations Section */
+/* ===================== Recommendations Section ===================== */
 .recommendations-container {
     -fx-padding: 20;
     -fx-background-color: transparent;
@@ -557,32 +487,13 @@
 .recommendations-title {
     -fx-font-size: 18px;
     -fx-font-weight: bold;
-    -fx-text-fill: #1e3a8a;
+    -fx-text-fill: -primary-color;
 }
 
 .recommendations-grid {
     -fx-padding: 10;
 }
 
-/* ScrollPane for Recommendations */
-.scroll-pane > .viewport {
-    -fx-background-color: transparent;
-}
-
-.scroll-pane {
-    -fx-background-color: transparent;
-    -fx-border-color: none;
-}
-
-/* Ensure offer cards are styled consistently */
-.offer-card {
-    -fx-background-color: #ffffff;
-    -fx-background-radius: 10;
-    -fx-border-radius: 10;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 0);
-    -fx-padding: 15;
-    -fx-alignment: center;
-}
 .recommended-card {
     -fx-border-color: #3b82f6;
     -fx-border-width: 2px;
@@ -592,16 +503,23 @@
 .recommendation-badge {
     -fx-background-color: #3b82f6;
     -fx-background-radius: 10px;
-    -fx-text-fill: white;
+    -fx-text-fill: -white;
     -fx-padding: 2px 6px;
     -fx-font-size: 10px;
     -fx-font-weight: bold;
 }
-#adresseField {
-    -fx-font-size: 14px;
-    -fx-padding: 5px;
+
+/* ===================== ScrollPane Styles ===================== */
+.scroll-pane {
+    -fx-background: transparent;
+    -fx-border-color: transparent;
 }
-/* Dans votre fichier CSS */
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* ===================== Cart Styles ===================== */
 .cart-header {
     -fx-background-color: #f0f0f0;
     -fx-padding: 10px;
@@ -612,11 +530,6 @@
     -fx-padding: 10px;
     -fx-border-color: #e0e0e0;
     -fx-border-width: 0 0 1 0;
-}
-
-.offer-title {
-    -fx-font-weight: bold;
-    -fx-font-size: 14px;
 }
 
 .offer-desc {
@@ -647,4 +560,45 @@
     -fx-font-size: 16px;
 }
 
-/* Other existing styles remain unchanged */
+.confirmation-label {
+    -fx-text-fill: #10b981;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-background-color: rgba(255,255,255,0.9);
+    -fx-background-radius: 10;
+    -fx-padding: 2 8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 2, 0, 0, 0);
+}
+
+/* ===================== Theme Toggle Button ===================== */
+.theme-toggle-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 50%;
+    -fx-padding: 6px;
+    -fx-cursor: hand;
+}
+
+.theme-toggle-button:hover {
+    -fx-background-color: -background-light;
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+    -fx-transition: background-color 0.2s, scale-x 0.2s, scale-y 0.2s;
+}
+
+.theme-icon {
+    -fx-font-size: 20px;
+    -fx-text-fill: -text-color;
+}
+
+/* ===================== Address Field ===================== */
+#adresseField {
+    -fx-font-size: 14px;
+    -fx-padding: 5px;
+}
+
+/* Animations */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}

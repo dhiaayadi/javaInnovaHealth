@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+
+<AnchorPane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0"
+            prefWidth="800.0" xmlns="http://javafx.com/javafx/20.0.2" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.VerifyController">
+    <stylesheets>
+        <URL value="@stylefront.css"/>
+    </stylesheets>
+
+    <!-- VBox principal pour centrer le conteneur -->
+    <VBox alignment="CENTER" spacing="30" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+        <!-- Conteneur du formulaire avec le logo à l'intérieur -->
+        <VBox alignment="CENTER" spacing="20" styleClass="form-container">
+            <!-- Logo à l'intérieur du formulaire -->
+            <ImageView fx:id="logoImage" fitHeight="400.0" fitWidth="400.0" preserveRatio="true">
+                <image>
+                    <Image url="@innova.png" />
+                </image>
+            </ImageView>
+
+            <Label text="Vérification du compte" styleClass="form-title"/>
+
+            <GridPane hgap="20" vgap="15" alignment="CENTER">
+                <columnConstraints>
+                    <ColumnConstraints halignment="RIGHT" minWidth="120" prefWidth="120"/>
+                    <ColumnConstraints minWidth="250" prefWidth="250"/>
+                </columnConstraints>
+
+                <Label text="Email" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="emailField" promptText="Email" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Code de vérification" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="codeField" promptText="Code de vérification" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            </GridPane>
+
+            <HBox spacing="20" alignment="CENTER">
+                <Button text="Vérifier" onAction="#verifyAccount" styleClass="form-btn-submit"/>
+                <Button text="Se connecter directement" onAction="#goToLogin" styleClass="form-btn-cancel"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</AnchorPane>

@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.image.*?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="810.0"
+            prefWidth="1315.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.statistiquesController">
+    <stylesheets>
+        <URL value="@style.css"/>
+    </stylesheets>
+
+    <BorderPane layoutX="6.0" prefHeight="810.0" prefWidth="1315.0" AnchorPane.bottomAnchor="0.0"
+                AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <left>
+            <VBox prefHeight="810.0" prefWidth="286.0" styleClass="right-bar">
+                <children>
+                    <!-- Logo Innova Health -->
+                    <VBox alignment="CENTER" spacing="5">
+                        <ImageView fitHeight="300.0" fitWidth="300.0" preserveRatio="true">
+                            <image>
+                                <Image url="@logo.png"/>
+                            </image>
+                        </ImageView>
+                        <HBox alignment="CENTER" spacing="5">
+                            <Label prefHeight="50.0" prefWidth="93.0" text="Innova" textFill="WHITE">
+                                <font>
+                                    <Font name="System Bold" size="30.0"/>
+                                </font>
+                            </Label>
+                            <Label text="Health" textFill="WHITE">
+                                <font>
+                                    <Font name="Cambria" size="30.0"/>
+                                </font>
+                            </Label>
+                        </HBox>
+                    </VBox>
+                    <!-- Dashboard Section -->
+                    <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 10 0 20 30;" onMouseClicked="#toggleNavigation">
+                        <ImageView fitHeight="20.0" fitWidth="20.0" preserveRatio="true">
+                            <image>
+                                <Image url="@dashboard-icon.png"/>
+                            </image>
+                        </ImageView>
+                        <Label text="Sleek Dashboard" styleClass="dashboard-title">
+                            <font>
+                                <Font name="System Bold" size="18.0"/>
+                            </font>
+                        </Label>
+                    </HBox>
+
+                    <!-- Navigation Buttons with Dropdowns -->
+                    <VBox fx:id="navButtonsContainer" prefHeight="163.0" prefWidth="435.0" spacing="5">
+                        <children>
+                            <!-- Dashboard Button with Sub-Menu -->
+                            <Button fx:id="dashboardBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
+                                    text="  Dashboard" onAction="#toggleDashboardMenu"/>
+                            <VBox fx:id="dashboardSubMenu" spacing="5" visible="false" managed="false">
+                                <Button text="  Admin Dashboard" styleClass="nav-btn" onAction="#afficherAdminDashboard"/>
+                            </VBox>
+
+                            <!-- Utilisateurs Button with Sub-Menu -->
+                            <Button fx:id="utilisateursBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
+                                    text="  Utilisateurs" onAction="#toggleUtilisateursMenu"/>
+                            <VBox fx:id="utilisateursSubMenu" spacing="5" visible="false" managed="false">
+                                <Button text="  Gestion Utilisateurs" styleClass="nav-btn" onAction="#openGestionUtilisateurs"/>
+                            </VBox>
+
+                            <!-- Gestion Offre Button with Sub-Menu -->
+                            <Button fx:id="gestionOffreBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
+                                    text="  Gestion Offre" onAction="#toggleGestionOffreMenu"/>
+                            <VBox fx:id="gestionOffreSubMenu" spacing="5" visible="false" managed="false">
+                                <Button text="  Offres" styleClass="nav-btn" onAction="#afficherOffres"/>
+                                <Button text="  Sponsors" styleClass="nav-btn" onAction="#afficherSponsors"/>
+                                <Button text="  Commandes" styleClass="nav-btn" onAction="#afficherCommandes"/>
+                            </VBox>
+
+                            <!-- Gestion RendezVous Button with Sub-Menu -->
+                            <Button fx:id="gestionRendezVousBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
+                                    text="  Gestion RendezVous" onAction="#toggleGestionRendezVousMenu"/>
+                            <VBox fx:id="gestionRendezVousSubMenu" spacing="5" visible="false" managed="false">
+                                <Button text="  Service" styleClass="nav-btn" onAction="#afficherService"/>
+                                <Button text="  RendezVous" styleClass="nav-btn" onAction="#afficherRendezVous"/>
+                                <Button text="  Statistique" styleClass="nav-btn" onAction="#afficherStatistique"/>
+                            </VBox>
+
+                            <!-- Gestion Formation Button with Sub-Menu -->
+                            <Button fx:id="gestionFormationBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
+                                    text="  Gestion Formation" onAction="#toggleGestionFormationMenu"/>
+                            <VBox fx:id="gestionFormationSubMenu" spacing="5" visible="false" managed="false">
+                                <Button text="  Formation" styleClass="nav-btn" onAction="#afficherFormation"/>
+                                <Button text="  Categorie" styleClass="nav-btn" onAction="#afficherCategorie"/>
+                                <Button text="  Inscription" styleClass="nav-btn" onAction="#afficherInscription"/>
+                            </VBox>
+
+                            <!-- Gestion Reclamation Button with Sub-Menu -->
+                            <Button fx:id="gestionReclamationBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
+                                    text="  Gestion Reclamation" onAction="#toggleGestionReclamationMenu"/>
+                            <VBox fx:id="gestionReclamationSubMenu" spacing="5" visible="false" managed="false">
+                                <Button text="  Reclamation" styleClass="nav-btn" onAction="#afficherReclamation"/>
+                            </VBox>
+
+                            <!-- Statistiques Button with Sub-Menu -->
+                            <Button fx:id="statistiquesBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
+                                    text="  Statistiques" onAction="#toggleStatistiquesMenu"/>
+                            <VBox fx:id="statistiquesSubMenu" spacing="5" visible="false" managed="false">
+                                <Button text="  Afficher Statistiques" styleClass="nav-btn" onAction="#afficherStatistiques"/>
+                            </VBox>
+                        </children>
+                    </VBox>
+
+                    <Pane prefHeight="302.0" prefWidth="286.0"/>
+                    <Button fx:id="logoutBtn" mnemonicParsing="false" prefHeight="43.0" prefWidth="286.0" styleClass="nav-btn"
+                            text="Se déconnecter" onAction="#handleLogout"/>
+                </children>
+            </VBox>
+        </left>
+        <center>
+            <ScrollPane fitToWidth="true" BorderPane.alignment="CENTER">
+                <VBox alignment="TOP_CENTER" spacing="20" style="-fx-padding: 20 40 40 40;">
+                    <Pane prefHeight="50"/>
+                    <Label text="STATISTIQUES DES RENDEZ-VOUS" styleClass="form-title">
+                        <font>
+                            <Font name="System Bold" size="24.0"/>
+                        </font>
+                    </Label>
+
+                    <Label fx:id="pieChartTitle" styleClass="form-title">
+                        <font>
+                            <Font name="System Bold" size="20.0"/>
+                        </font>
+                    </Label>
+                    <PieChart fx:id="pieChart" prefHeight="200" prefWidth="600"/>
+
+                    <Label fx:id="barChartTitle" styleClass="form-title">
+                        <font>
+                            <Font name="System Bold" size="20.0"/>
+                        </font>
+                    </Label>
+                    <BarChart fx:id="barChart" prefHeight="200" prefWidth="600">
+                        <xAxis>
+                            <CategoryAxis fx:id="barXAxis" label="Mois"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis fx:id="barYAxis" label="Nombre"/>
+                        </yAxis>
+                    </BarChart>
+
+                    <Label fx:id="lineChartTitle" styleClass="form-title">
+                        <font>
+                            <Font name="System Bold" size="20.0"/>
+                        </font>
+                    </Label>
+                    <LineChart fx:id="lineChart" prefHeight="200" prefWidth="600">
+                        <xAxis>
+                            <CategoryAxis fx:id="lineXAxis" label="Date"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis fx:id="lineYAxis" label="Nombre"/>
+                        </yAxis>
+                    </LineChart>
+                </VBox>
+            </ScrollPane>
+        </center>
+    </BorderPane>
+</AnchorPane>

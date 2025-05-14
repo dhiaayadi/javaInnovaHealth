@@ -1,0 +1,163 @@
+/*=== JavaFX CSS adapté pour les interfaces ===*/
+
+/* Importer les polices */
+.root {
+    -fx-font-family: "Roboto", sans-serif;
+    -fx-font-size: 16px;
+    -fx-text-fill: #6F8BA4;
+    -fx-background-color: #fff; /* bg-gray */
+}
+
+/* Style général de l'AnchorPane */
+AnchorPane {
+    -fx-background-image: url("background-login.jpg"); /* Ajoutez une image de fond */
+    -fx-background-size: cover;
+    -fx-background-position: center;
+}
+
+/* Conteneur du formulaire */
+.form-container {
+    -fx-background-color: rgba(255, 255, 255, 0.9); /* Fond blanc semi-transparent */
+    -fx-padding: 40px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 42, 106, 0.1), 30, 0, 0, 0);
+    -fx-max-width: 400px;
+    -fx-alignment: center;
+}
+
+/* Logo à l'intérieur du formulaire */
+ImageView {
+    -fx-background-color: rgba(255, 255, 255, 0.9); /* Même couleur que form-container */
+    -fx-padding: 10px;
+    -fx-background-radius: 10px;
+    -fx-margin-bottom: 20px; /* Espacement entre le logo et le titre */
+}
+
+/* Titres */
+.label {
+    -fx-font-family: "Exo", sans-serif;
+    -fx-font-weight: bold;
+    -fx-text-fill: #222;
+}
+
+/* Titre du formulaire */
+.form-title {
+    -fx-font-family: "Exo", sans-serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 24px;
+    -fx-text-fill: #223a66;
+    -fx-padding: 0 0 10px 0;
+}
+
+/* Labels des champs */
+.form-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #6F8BA4;
+}
+
+/* Champs de texte et mot de passe */
+.text-field, .password-field, TextField, PasswordField {
+    -fx-background-color: #f4f9fc;
+    -fx-border-color: rgba(0, 0, 0, 0.05);
+    -fx-border-width: 1px;
+    -fx-background-radius: 5px;
+    -fx-font-size: 14px;
+    -fx-pref-height: 45px;
+    -fx-padding: 0 10 0 10;
+}
+
+.text-field:focused, .password-field:focused, TextField:focused, PasswordField:focused {
+    -fx-border-color: #223a66;
+    -fx-border-width: 1px;
+}
+
+/* ComboBox */
+.form-combo {
+    -fx-background-color: #f4f9fc;
+    -fx-border-color: rgba(0, 0, 0, 0.05);
+    -fx-border-width: 1px;
+    -fx-background-radius: 5px;
+    -fx-font-size: 14px;
+    -fx-pref-height: 45px;
+}
+
+/* Boutons */
+.button {
+    -fx-font-family: "Exo", sans-serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-text-fill: #fff;
+    -fx-background-radius: 5px;
+    -fx-padding: 10 20 10 20;
+    -fx-cursor: hand;
+    -fx-background-color: #223a66;
+    -fx-border-color: #223a66;
+    -fx-border-width: 2px;
+}
+
+.button:hover {
+    -fx-background-color: #e12454;
+    -fx-border-color: #e12454;
+}
+
+.form-btn-submit {
+    -fx-background-color: #223a66;
+    -fx-border-color: #223a66;
+    -fx-text-fill: #fff;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 20px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-cursor: hand;
+}
+
+.form-btn-submit:hover {
+    -fx-background-color: #e12454;
+    -fx-border-color: #e12454;
+}
+
+.form-btn-cancel {
+    -fx-background-color: transparent;
+    -fx-border-color: #6F8BA4;
+    -fx-text-fill: #222;
+    -fx-border-width: 2px;
+}
+
+.form-btn-cancel:hover {
+    -fx-background-color: #6F8BA4;
+    -fx-text-fill: #fff;
+}
+
+/* Boutons spécifiques pour le tableau (Modifier, Supprimer) */
+.form-btn-mo
+    /* Nouveaux styles pour le captcha */
+.form-btn-secondary {
+    -fx-background-color: #50C878;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 12px;
+    -fx-padding: 5 10;
+    -fx-background-radius: 5;
+}
+
+.form-btn-secondary:hover {
+    -fx-background-color: #3FAE61;
+}
+
+.captcha-image {
+    -fx-border-color: #4A90E2;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-background-color: #F5F7FA;
+}
+/* Style for social media logos */
+.image-view:hover {
+    -fx-cursor: hand; /* Show a hand cursor on hover */
+    -fx-opacity: 0.8; /* Slightly fade on hover */
+}
+
+/* Optional: Add a border or background to the logos */
+.image-view {
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 2);
+}

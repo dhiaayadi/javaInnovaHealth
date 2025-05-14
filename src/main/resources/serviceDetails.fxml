@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.shape.Line?>
+
+<VBox xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.ServiceDetailsController"
+      spacing="25" alignment="TOP_CENTER"
+      style="-fx-padding: 30; -fx-background-color: #fefefe; -fx-pref-width: 620; -fx-border-color: #e0e0e0; -fx-border-width: 1.2; -fx-border-radius: 12; -fx-background-radius: 12; -fx-font-family: 'Segoe UI';">
+
+    <ImageView fx:id="detailImage" fitWidth="520" fitHeight="300" preserveRatio="true"
+               style="-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.25), 12, 0, 0, 4); -fx-border-radius: 12; -fx-background-radius: 12;" />
+
+    <VBox spacing="12" alignment="CENTER">
+        <Label fx:id="detailName" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #1e1e2f;" />
+        <Line startX="0" endX="220" stroke="#e0e0e0" strokeWidth="1.2" />
+        <Label fx:id="detailCategorie" style="-fx-font-size: 16; -fx-text-fill: #4a4a4a;"/>
+        <Label fx:id="detailPrix" style="-fx-font-size: 16; -fx-text-fill: #4a4a4a;"/>
+        <Label fx:id="detailDuree" style="-fx-font-size: 16; -fx-text-fill: #4a4a4a;"/>
+        <Label fx:id="detailDomicile" style="-fx-font-size: 16; -fx-text-fill: #4a4a4a;"/>
+        <Label fx:id="detailContent" wrapText="true" style="-fx-font-size: 15; -fx-text-fill: #3a3a3a; -fx-padding: 8 32 0 32; -fx-text-alignment: center;"/>
+    </VBox>
+
+    <HBox spacing="30" alignment="CENTER">
+        <Button fx:id="closeBtn" text="Annuler" onAction="#onClose"
+                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 10 24; -fx-font-size: 14;" />
+        <Button fx:id="reserveBtn" text="Réserver" onAction="#onReserve"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 10 24; -fx-font-size: 14;" />
+    </HBox>
+
+</VBox>

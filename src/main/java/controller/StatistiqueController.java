@@ -37,7 +37,7 @@ public class StatistiqueController {
     @FXML private Button gestionOffreBtn; // Nouveau bouton
     @FXML private VBox gestionOffreSubMenu; // Conteneur pour le sous-menu
     private Button dashboardBtn; // Bouton déplacé dans le sous-menu
-    private Button homeBtn;
+
     private Button offresBtn;
     private Button sponsorsBtn;
     private Button commandesBtn;
@@ -87,10 +87,7 @@ public class StatistiqueController {
         dashboardBtn.getStyleClass().add("nav-btn");
         dashboardBtn.setOnAction(event -> afficherDashboard());
 
-        homeBtn = new Button("  Home");
-        homeBtn.setPrefHeight(53.0);
-        homeBtn.setPrefWidth(460.0);
-        homeBtn.getStyleClass().add("nav-btn");
+
 
         offresBtn = new Button("  Offres");
         offresBtn.setPrefHeight(53.0);
@@ -117,7 +114,7 @@ public class StatistiqueController {
         statistiquesBtn.setOnAction(event -> afficherStatistiques());
 
         // Ajouter les boutons au sous-menu
-        gestionOffreSubMenu.getChildren().addAll(dashboardBtn, homeBtn, offresBtn, sponsorsBtn, commandesBtn, statistiquesBtn);
+        gestionOffreSubMenu.getChildren().addAll(dashboardBtn, offresBtn, sponsorsBtn, commandesBtn, statistiquesBtn);
     }
 
     // Nouvelle méthode pour afficher/masquer le sous-menu
@@ -357,7 +354,7 @@ public class StatistiqueController {
 
     @FXML
     public void afficherDashboard() {
-        navigateTo("/offre.fxml", "Dashboard", controller -> {
+        navigateTo("/main_dashboard.fxml", "Dashboard", controller -> {
             if (controller instanceof OffreController) {
                 ((OffreController) controller).setPrimaryStage(primaryStage);
             }

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.ProgressIndicator?>
+
+<VBox alignment="CENTER" spacing="20" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.FaceLoginController" stylesheets="@stylesFacial.css">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Titre -->
+    <Label fx:id="titleLabel" text="Connexion par reconnaissance faciale" styleClass="title-label"/>
+
+    <!-- Flux vidéo -->
+    <ImageView fx:id="cameraFeed" fitWidth="400" fitHeight="300" preserveRatio="true" styleClass="camera-feed"/>
+
+    <!-- Indicateur de chargement (visible pendant la reconnaissance) -->
+    <ProgressIndicator fx:id="spinner" visible="false" styleClass="spinner"/>
+
+    <!-- Boutons -->
+    <HBox alignment="CENTER" spacing="10">
+        <Button fx:id="startCameraButton" text="Démarrer la caméra" styleClass="button" onAction="#startCamera"/>
+        <Button fx:id="captureFaceButton" text="Capturer le visage" styleClass="button secondary" onAction="#captureFace"/>
+        <Button fx:id="backButton" text="Retour" styleClass="button" onAction="#redirectToLogin"/>
+    </HBox>
+</VBox>

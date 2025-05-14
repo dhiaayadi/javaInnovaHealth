@@ -69,10 +69,10 @@ public class OffreController {
     @FXML private Label formTitle;
     @FXML private Label predictionLabel;
     @FXML private VBox navButtonsContainer;
-    @FXML private Button gestionOffreBtn; // Nouveau bouton
-    @FXML private VBox gestionOffreSubMenu; // Conteneur pour le sous-menu
-    private Button dashboardBtn; // Bouton déplacé dans le sous-menu
-    private Button homeBtn;
+    @FXML private Button gestionOffreBtn;
+    @FXML private VBox gestionOffreSubMenu;
+    private Button dashboardBtn;
+
     private Button offresBtn;
     private Button sponsorsBtn;
     private Button commandesBtn;
@@ -83,7 +83,7 @@ public class OffreController {
     private final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
     private Stage primaryStage;
     private boolean navVisible = true;
-    private boolean gestionOffreMenuVisible = false; // État du sous-menu
+    private boolean gestionOffreMenuVisible = false;
     private ObservableList<Offre> offresList;
     private FilteredList<Offre> filteredOffres;
     private Offre offreEnCoursDeModification;
@@ -124,11 +124,15 @@ public class OffreController {
 
         setupsValidation();
         setupSearch();
-        initializeGestionOffreSubMenu(); // Initialiser le sous-menu
+        initializeGestionOffreSubMenu();
     }
 
-    // Nouvelle méthode pour initialiser le sous-menu
     private void initializeGestionOffreSubMenu() {
+        if (gestionOffreSubMenu == null) {
+            System.err.println("Warning: gestionOffreSubMenu is null. Check FXML file for fx:id='gestionOffreSubMenu'.");
+            return;
+        }
+
         // Créer les boutons du sous-menu
         dashboardBtn = new Button("  Dashboard");
         dashboardBtn.setPrefHeight(53.0);
@@ -136,10 +140,6 @@ public class OffreController {
         dashboardBtn.getStyleClass().add("nav-btn");
         dashboardBtn.setOnAction(this::afficherDashboard);
 
-        homeBtn = new Button("  Home");
-        homeBtn.setPrefHeight(53.0);
-        homeBtn.setPrefWidth(460.0);
-        homeBtn.getStyleClass().add("nav-btn");
 
         offresBtn = new Button("  Offres");
         offresBtn.setPrefHeight(53.0);
@@ -166,12 +166,17 @@ public class OffreController {
         statistiquesBtn.setOnAction(this::afficherStatistiques);
 
         // Ajouter les boutons au sous-menu
-        gestionOffreSubMenu.getChildren().addAll(dashboardBtn, homeBtn, offresBtn, sponsorsBtn, commandesBtn, statistiquesBtn);
+        gestionOffreSubMenu.getChildren().addAll(dashboardBtn, offresBtn, sponsorsBtn, commandesBtn, statistiquesBtn);
     }
 
-    // Nouvelle méthode pour afficher/masquer le sous-menu
     @FXML
     private void toggleGestionOffreMenu() {
+        if (gestionOffreSubMenu == null) {
+            System.err.println("Erreur: Impossible de basculer le menu - gestionOffreSubMenu est null");
+            afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Le sous-menu n'est pas disponible. Vérifiez la configuration FXML.");
+            return;
+        }
+
         gestionOffreMenuVisible = !gestionOffreMenuVisible;
         gestionOffreSubMenu.setVisible(gestionOffreMenuVisible);
         gestionOffreSubMenu.setManaged(gestionOffreMenuVisible);
@@ -719,12 +724,15 @@ public class OffreController {
 
     @FXML
     private void toggleNavigation() {
-        navVisible = !navVisible;
+        if (navButtonsContainer == null) {
+            System.err.println("Erreur: Impossible de basculer la navigation - navButtonsContainer est null");
+            return;
+        }
 
+        navVisible = !navVisible;
         FadeTransition fade = new FadeTransition(Duration.millis(300), navButtonsContainer);
         fade.setFromValue(navVisible ? 0 : 1);
         fade.setToValue(navVisible ? 1 : 0);
-
         navButtonsContainer.setDisable(!navVisible);
         fade.play();
     }
@@ -846,7 +854,7 @@ public class OffreController {
             Node source = (Node) event.getSource();
             Stage stage = (Stage) source.getScene().getWindow();
 
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/offre.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/main_dashboard.fxml"));
             Parent root = loader.load();
 
             Scene scene = stage.getScene();

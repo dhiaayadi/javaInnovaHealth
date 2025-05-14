@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Line?>
+
+<StackPane prefHeight="760" prefWidth="1233" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tn.esprit.controllers.homeFrontController">
+
+    <!-- Background Image Layer -->
+    <ImageView fitHeight="760" fitWidth="1233">
+        <image>
+            <Image url="@img/homepage.jpg" />
+        </image>
+    </ImageView>
+
+    <!-- Main Layout Container -->
+    <AnchorPane prefHeight="760" prefWidth="1233">
+        <!-- Top Contact Bar -->
+        <HBox layoutY="0" prefHeight="30" prefWidth="1233" styleClass="top-bar">
+            <children>
+                <Label styleClass="top-bar-text" text="✉️ Aide@novenaHealth.com">
+                    <padding>
+                        <Insets left="50" />
+                    </padding>
+                </Label>
+                <Label styleClass="top-bar-text" text="📍 Address Ta-134/A, New York, USA" HBox.hgrow="ALWAYS">
+                    <padding>
+                        <Insets left="20" />
+                    </padding>
+                </Label>
+                <Label styleClass="top-bar-text" text="📞 Call Now: 823-4565-13456">
+                    <padding>
+                        <Insets right="50" />
+                    </padding>
+                </Label>
+            </children>
+        </HBox>
+
+        <!-- Header Section with Logo and Navigation -->
+        <HBox layoutY="30" prefHeight="80" prefWidth="1233" styleClass="header">
+            <children>
+                <!-- Logo -->
+                <HBox alignment="CENTER_LEFT">
+                    <padding>
+                        <Insets left="50" />
+                    </padding>
+                    <children>
+                        <Label styleClass="hospital-icon" text="🏥" />
+                        <Label styleClass="header-title" text="INNOVA HEALTH" />
+                    </children>
+                </HBox>
+
+                <!-- Navigation Menu -->
+                <HBox alignment="CENTER" spacing="15" styleClass="nav-bar-container" HBox.hgrow="ALWAYS">
+                    <padding>
+                        <Insets bottom="10" right="50" top="10" />
+                    </padding>
+                    <children>
+                        <Button fx:id="homeButton" onAction="#handleHomeAction" styleClass="nav-button,active-nav" text="Home">
+                            <graphic>
+                                <Label styleClass="nav-icon" text="🏠" />
+                            </graphic>
+                        </Button>
+                        <Button fx:id="btnRendezVous" onAction="#openRendezVous" styleClass="nav-button" text="Rendez-Vous">
+                            <graphic>
+                                <Label styleClass="nav-icon" text="📅" />
+                            </graphic>
+                            <tooltip>
+                                <Tooltip text="Prendre ou gérer vos rendez-vous" />
+                            </tooltip>
+                        </Button>
+                        <Button fx:id="formationButton" onAction="#handleFormationButtonAction" styleClass="nav-button" text="Formations">
+                            <graphic>
+                                <Label styleClass="nav-icon" text="🎓" />
+                            </graphic>
+                            <tooltip>
+                                <Tooltip text="Formations médicales disponibles" />
+                            </tooltip>
+                        </Button>
+                        <Button fx:id="reclamationButton" onAction="#handleReclamationButtonAction" styleClass="nav-button" text="Réclamation">
+                            <graphic>
+                                <Label styleClass="nav-icon" text="📝" />
+                            </graphic>
+                            <tooltip>
+                                <Tooltip text="Soumettre une réclamation" />
+                            </tooltip>
+                        </Button>
+                        <Button fx:id="dossierMedicalButton" onAction="#handleDossierMedicalAction" styleClass="nav-button" text="Dossier Médical">
+                            <graphic>
+                                <Label styleClass="nav-icon" text="📋" />
+                            </graphic>
+                            <tooltip>
+                                <Tooltip text="Gérer votre dossier médical" />
+                            </tooltip>
+                        </Button>
+                        <Button fx:id="servicesButton" onAction="#handleServicesAction" styleClass="nav-button" text="Services">
+                            <graphic>
+                                <Label styleClass="nav-icon" text="🏥" />
+                            </graphic>
+                            <tooltip>
+                                <Tooltip text="Nos services médicaux" />
+                            </tooltip>
+                        </Button>
+                        <Button styleClass="nav-button" text="Blog">
+                            <graphic>
+                                <Label styleClass="nav-icon" text="📰" />
+                            </graphic>
+                            <tooltip>
+                                <Tooltip text="Articles et actualités" />
+                            </tooltip>
+                        </Button>
+                        <Button styleClass="nav-button" text="Contact">
+                            <graphic>
+                                <Label styleClass="nav-icon" text="📞" />
+                            </graphic>
+                            <tooltip>
+                                <Tooltip text="Nous contacter" />
+                            </tooltip>
+                        </Button>
+
+                        <!-- Notification Button -->
+                        <StackPane styleClass="icon-button-container">
+                            <Button fx:id="notifyBtn" onAction="#handleNotificationClick" styleClass="icon-button">
+                                <graphic>
+                                    <ImageView fitHeight="24" fitWidth="24">
+                                    <image>
+                                            <Image url="@img/notification.png" />
+                                        </image>
+                                    </ImageView>
+                                </graphic>
+                                <tooltip>
+                                    <Tooltip text="Notifications" />
+                                </tooltip>
+                            </Button>
+                            <Label fx:id="notificationBadge" styleClass="notification-badge" text="0" visible="false" />
+                        </StackPane>
+
+                        <!-- Bouton Utilisateur avec menu -->
+                        <VBox alignment="CENTER_RIGHT" spacing="5" styleClass="user-menu-container">
+                            <Button fx:id="userButton" onAction="#handleUserButtonAction" styleClass="icon-button">
+                                <graphic>
+                                    <Label styleClass="user-icon" text="👤" />
+                                </graphic>
+                                <tooltip>
+                                    <Tooltip text="Mon compte" />
+                                </tooltip>
+                            </Button>
+                            <VBox fx:id="userMenu" styleClass="user-menu" visible="false">
+                                <Button fx:id="editProfileButton" onAction="#handleEditProfileAction" styleClass="user-menu-button" text="Modifier profil" />
+                                <Button fx:id="logoutButton" onAction="#handleLogoutAction" styleClass="user-menu-button" text="Se déconnecter" />
+                            </VBox>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </HBox>
+
+        <!-- Notification Menu -->
+        <VBox fx:id="notificationMenu" styleClass="notification-menu" visible="false">
+            <Label styleClass="notification-header" text="Notifications" />
+            <ListView fx:id="notificationList" styleClass="notification-list" />
+            <Button styleClass="mark-all-read-button" text="Marquer tout comme lu" onAction="#markAllAsRead" />
+        </VBox>
+
+        <!-- Main Content Section -->
+        <VBox layoutX="100" layoutY="180" spacing="30" styleClass="content-container">
+            <children>
+                <!-- Tagline with Gradient Line -->
+                <HBox alignment="CENTER_LEFT" spacing="15" styleClass="tagline-container">
+                    <children>
+                        <Line endX="48" endY="0" startX="0" startY="0" styleClass="tagline-line" />
+                        <Label styleClass="tagline" text="TOTAL HEALTH CARE SOLUTION" />
+                    </children>
+                </HBox>
+
+                <!-- Main Title -->
+                <VBox spacing="8">
+                    <children>
+                        <Label styleClass="main-title" text="Your Most Trusted" />
+                        <Label styleClass="main-title" text="Health Partner" />
+                    </children>
+                </VBox>
+
+                <!-- Description with improved styling -->
+                <VBox prefWidth="500" spacing="10">
+                    <children>
+                        <Label styleClass="description" text="A comprehensive healthcare solution designed to provide" />
+                        <Label styleClass="description" text="personalized care and innovative medical services." />
+                        <Label styleClass="description" text="Experience excellence in healthcare with Innova Health." />
+                    </children>
+                    <padding>
+                        <Insets top="10" bottom="15" />
+                    </padding>
+                </VBox>
+
+                <!-- Appointment Button with Icon -->
+                <HBox spacing="20" alignment="CENTER_LEFT">
+                    <Button styleClass="appointment-button" text="MAKE APPOINTMENT">
+                        <graphic>
+                            <Label styleClass="button-arrow" text="→" />
+                        </graphic>
+                    </Button>
+                    
+                    <!-- Trust indicators -->
+                    <HBox alignment="CENTER_LEFT" spacing="40" styleClass="trust-indicators">
+                        <children>
+                            <VBox alignment="CENTER" styleClass="trust-item">
+                                <Label styleClass="trust-number" text="10+" />
+                                <Label styleClass="trust-label" text="Years Experience" />
+                            </VBox>
+                            <VBox alignment="CENTER" styleClass="trust-item">
+                                <Label styleClass="trust-number" text="98%" />
+                                <Label styleClass="trust-label" text="Patient Satisfaction" />
+                            </VBox>
+                        </children>
+                    </HBox>
+                </HBox>
+            </children>
+        </VBox>
+    </AnchorPane>
+</StackPane>

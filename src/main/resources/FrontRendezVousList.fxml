@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/23.0.1"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="controller.FrontRendezVousListController"
+           prefWidth="1233" prefHeight="760">
+
+    <children>
+        <ImageView fitWidth="1233" fitHeight="760" preserveRatio="false">
+            <image>
+                <Image url="@bgfront.jpg"/>
+            </image>
+        </ImageView>
+
+        <VBox spacing="30" alignment="TOP_CENTER" style="-fx-padding: 40;">
+            <!-- Barre de navigation -->
+            <HBox spacing="20" style="-fx-background-color: #1d255c;" prefHeight="60.0" alignment="CENTER_LEFT">
+                <Label text="InnovaHealth" style="-fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: bold;" />
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Button text="Home" styleClass="nav-btn" onAction="#goHome"/>
+                <Button text="Form RDV" styleClass="nav-btn" onAction="#goToFormRendezVous"/>
+            </HBox>
+
+            <!-- Titre -->
+            <Label text="Liste des Rendez-vous"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1d255c;" />
+
+            <!-- TableView -->
+            <TableView fx:id="tableView" prefWidth="1100" style="-fx-background-color: white; -fx-border-radius: 8; -fx-background-radius: 8;">
+                <columns>
+                    <TableColumn fx:id="nomCol" text="Nom Client" prefWidth="150"/>
+                    <TableColumn fx:id="titreCol" text="Titre" prefWidth="120"/>
+                    <TableColumn fx:id="lieuCol" text="Lieu" prefWidth="120"/>
+                    <TableColumn fx:id="adresseCol" text="Adresse" prefWidth="160"/>
+                    <TableColumn fx:id="telCol" text="Téléphone" prefWidth="120"/>
+                    <TableColumn fx:id="editColumn" text="Modifier" prefWidth="100"/>
+                    <TableColumn fx:id="deleteColumn" text="Supprimer" prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </children>
+</StackPane>

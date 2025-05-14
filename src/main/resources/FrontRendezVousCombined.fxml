@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/23.0.1"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="controller.FrontRendezVousCombinedController"
+           prefWidth="1233" prefHeight="760">
+
+    <children>
+        <ImageView fitWidth="1233" fitHeight="760" preserveRatio="false">
+            <image>
+                <Image url="@bgfront.jpg"/>
+            </image>
+        </ImageView>
+
+        <VBox spacing="20" alignment="TOP_CENTER" style="-fx-padding: 30;">
+            <!-- ✅ Barre de navigation restaurée -->
+            <HBox spacing="20" style="-fx-background-color: #1d255c;" prefHeight="60" alignment="CENTER_LEFT">
+                <Label text="InnovaHealth"
+                       style="-fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: bold;"/>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Button text="Home" styleClass="nav-btn" onAction="#goHome"/>
+                <Button text="Form RDV" styleClass="nav-btn" onAction="#navigateToFormRendezVous"/>
+                <Button text="Liste RDV" styleClass="nav-btn" onAction="#navigateToFrontRendezVousList"/>
+                <Button text="Services" styleClass="nav-btn" onAction="#navigateToFrontRendez"/>
+                <Button text="Offres" styleClass="nav-btn"/>
+                <Button text="Inscriptions" styleClass="nav-btn"/>
+            </HBox>
+
+            <!-- ✅ Titre général -->
+            <Label text="Gestion des Rendez-vous"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1d255c;"/>
+
+            <!-- ✅ Contenu principal -->
+            <HBox spacing="30" alignment="CENTER">
+                <!-- Formulaire -->
+                <VBox fx:id="formContainer" prefWidth="530" alignment="TOP_CENTER"/>
+
+                <!-- TableView avec style -->
+                <TableView fx:id="tableView" prefWidth="630" style="-fx-background-color: white; -fx-border-radius: 8; -fx-background-radius: 8;">
+                    <columns>
+                        <TableColumn fx:id="nomCol" text="Nom Client" prefWidth="120"/>
+                        <TableColumn fx:id="titreCol" text="Titre" prefWidth="100"/>
+                        <TableColumn fx:id="lieuCol" text="Lieu" prefWidth="100"/>
+                        <TableColumn fx:id="adresseCol" text="Adresse" prefWidth="120"/>
+                        <TableColumn fx:id="telCol" text="Téléphone" prefWidth="100"/>
+                        <TableColumn fx:id="startCol" text="Début" prefWidth="110"/>
+                        <TableColumn fx:id="endCol" text="Fin" prefWidth="110"/>
+                        <TableColumn fx:id="editColumn" text="Modifier" prefWidth="90"/>
+                        <TableColumn fx:id="deleteColumn" text="Supprimer" prefWidth="90"/>
+                    </columns>
+                </TableView>
+            </HBox>
+        </VBox>
+    </children>
+</StackPane>

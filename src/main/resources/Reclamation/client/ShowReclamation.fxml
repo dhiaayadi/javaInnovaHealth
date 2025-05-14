@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.effect.DropShadow?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="tn.esprit.controllers.reclamation.client.ShowReclamationController">
+
+    <top>
+        <VBox>
+            <!-- Navigation Bar -->
+            <HBox fx:id="navBar" alignment="CENTER_LEFT" style="-fx-background-color: white; -fx-padding: 10px; -fx-spacing: 10px;">
+                <padding>
+                    <Insets top="5" right="15" bottom="5" left="15"/>
+                </padding>
+                <effect>
+                    <DropShadow height="10" radius="4.5" width="10" color="#0000001a"/>
+                </effect>
+                
+                <!-- Logo -->
+                <ImageView fitHeight="40" fitWidth="40" pickOnBounds="true" preserveRatio="true">
+                    <Image url="@../../images/logo.png"/>
+                </ImageView>
+                
+                <!-- Navigation Buttons -->
+                <HBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" spacing="5">
+                    <Button fx:id="homeButton" styleClass="nav-button" text="Home"/>
+                    <Button fx:id="rdvButton" styleClass="nav-button" text="Rendez-Vous"/>
+                    <Button fx:id="formationsButton" styleClass="nav-button" text="Formations"/>
+                    <Button fx:id="reclamationButton" styleClass="nav-button-active" text="Réclamation"/>
+                    <Button fx:id="dossierButton" styleClass="nav-button" text="Dossier Médical"/>
+                    <Button fx:id="servicesButton" styleClass="nav-button" text="Services"/>
+                </HBox>
+                
+                <!-- Notification Button with Badge -->
+                <StackPane fx:id="notificationPane">
+                    <Button fx:id="notificationButton" styleClass="icon-button">
+                        <graphic>
+                            <ImageView fitHeight="24" fitWidth="24" pickOnBounds="true" preserveRatio="true">
+                                <Image url="@../../images/notification.png"/>
+                            </ImageView>
+                        </graphic>
+                    </Button>
+                    <StackPane fx:id="badgePane" alignment="TOP_RIGHT" visible="false">
+                        <Label fx:id="badgeLabel" styleClass="badge" text="+9"/>
+                    </StackPane>
+                </StackPane>
+                
+                <!-- User Menu Button -->
+                <MenuButton fx:id="userMenuButton" styleClass="user-menu-button">
+                    <graphic>
+                        <ImageView fitHeight="30" fitWidth="30" pickOnBounds="true" preserveRatio="true">
+                            <Image url="@../../images/user.png"/>
+                        </ImageView>
+                    </graphic>
+                    <items>
+                        <MenuItem fx:id="editProfileMenuItem" text="Edit Profile"/>
+                        <MenuItem fx:id="logoutMenuItem" text="Logout"/>
+                    </items>
+                </MenuButton>
+            </HBox>
+            
+            <!-- Title Bar -->
+            <HBox style="-fx-background-color: #4a6baf; -fx-padding: 15;" alignment="CENTER">
+                <Label style="-fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold;" text="Reclamation Details">
+                    <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                            <Image url="https://cdn-icons-png.flaticon.com/512/1157/1157109.png" />
+                        </ImageView>
+                    </graphic>
+                </Label>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <!-- Notification Menu Panel (Hidden by default) -->
+    <right>
+        <VBox fx:id="notificationMenu" visible="false" style="-fx-background-color: white; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 10, 0.5, 0.0, 0.0); -fx-background-radius: 5;" maxWidth="300">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" style="-fx-padding: 5;">
+                <Label style="-fx-font-weight: bold; -fx-font-size: 14;" text="Notifications"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="markAllReadButton" text="Mark All as Read" styleClass="small-button"/>
+            </HBox>
+            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;" maxHeight="400">
+                <VBox fx:id="notificationList" spacing="5"/>
+            </ScrollPane>
+        </VBox>
+    </right>
+
+    <center>
+        <ScrollPane fx:id="scrollPane" fitToWidth="true">
+            <VBox style="-fx-padding: 20;" spacing="15">
+                <!-- Reclamation Info Section -->
+                <VBox spacing="10">
+                    <Label fx:id="nameLabel" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+                    <Label fx:id="typeLabel" style="-fx-font-size: 16px; -fx-text-fill: #555;"/>
+
+                    <HBox spacing="20">
+                        <VBox spacing="5">
+                            <Label style="-fx-font-weight: bold;" text="Submission Date:"/>
+                            <Label fx:id="submissionDateLabel"/>
+                        </VBox>
+                        <VBox spacing="5">
+                            <Label style="-fx-font-weight: bold;" text="Resolution Date:"/>
+                            <Label fx:id="resolutionDateLabel"/>
+                        </VBox>
+                        <VBox spacing="5">
+                            <Label style="-fx-font-weight: bold;" text="Status:"/>
+                            <Label fx:id="statusLabel"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- Comment Section -->
+                <VBox spacing="5">
+                    <Label style="-fx-font-weight: bold;" text="Comment:"/>
+                    <TextArea fx:id="commentaireArea" editable="false" style="-fx-wrap-text: true; -fx-background-color: #f9f9f9;"/>
+                </VBox>
+
+                <!-- Image Section -->
+                <VBox spacing="5">
+                    <Label style="-fx-font-weight: bold;" text="Attached Image:"/>
+                    <VBox fx:id="imageContainer" style="-fx-alignment: center; -fx-padding: 10; -fx-background-color: #f5f5f5; -fx-border-color: #ddd; -fx-border-radius: 5;"/>
+                </VBox>
+
+                <!-- Responses Section -->
+                <VBox spacing="10" style="-fx-padding: 10; -fx-background-color: #f0f2f5; -fx-border-color: #dddfe2; -fx-border-radius: 5;">
+
+
+                    <VBox fx:id="reponsesContainer" spacing="10" style="-fx-padding: 5;"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <HBox style="-fx-padding: 15; -fx-spacing: 10;" alignment="CENTER_RIGHT">
+            <Button onAction="#handleBack" text="Back" style="-fx-background-color: #607d8b; -fx-text-fill: white;"/>
+        </HBox>
+    </bottom>
+</BorderPane>

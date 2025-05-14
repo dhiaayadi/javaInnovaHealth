@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.chart.*?>
+
+<AnchorPane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="810.0"
+            prefWidth="1029.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.AdminDashboardController">
+    <stylesheets>
+        <URL value="@style.css"/>
+    </stylesheets>
+
+    <VBox alignment="CENTER" spacing="20" style="-fx-padding: 20 40 40 40;" AnchorPane.bottomAnchor="0.0"
+          AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <!-- Label pour le message de bienvenue -->
+        <Label fx:id="lblBienvenue" styleClass="form-title" stylesheets="@style.css">
+            <font>
+                <Font name="System Bold" size="24.0"/>
+            </font>
+        </Label>
+
+        <!-- Section pour la répartition des utilisateurs (PieChart) -->
+        <VBox spacing="10">
+            <Label text="Répartition des Utilisateurs" styleClass="form-label"/>
+            <PieChart fx:id="userDistributionChart" prefHeight="300.0" prefWidth="600.0" labelsVisible="true"/>
+            <!-- PieChart pour les utilisateurs bloqués/non bloqués -->
+            <PieChart fx:id="blockedUsersChart" prefWidth="600.0" prefHeight="300" title="Répartition des Utilisateurs Bloqués"/>
+            <!-- PieChart pour les utilisateurs ayant utilisé la reconnaissance faciale -->
+            <PieChart fx:id="faceRecognitionUsageChart" prefWidth="600" prefHeight="300" title="Utilisation de la Reconnaissance Faciale"/>
+        </VBox>
+
+        <!-- Section pour les inscriptions mensuelles (LineChart) -->
+        <VBox spacing="10">
+            <Label text="Inscriptions Mensuelles" styleClass="form-label"/>
+            <LineChart fx:id="monthlyRegistrationsChart" prefHeight="300.0" prefWidth="600.0">
+                <xAxis>
+                    <CategoryAxis label="Mois"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Nombre d'Inscriptions"/>
+                </yAxis>
+            </LineChart>
+        </VBox>
+    </VBox>
+</AnchorPane>

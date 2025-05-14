@@ -18,14 +18,14 @@
            prefWidth="1233" prefHeight="760">
 
     <!-- Background Image Layer -->
-    <ImageView fitHeight="760" fitWidth="1233">
+    <ImageView fx:id="backgroundImage" fitHeight="760" fitWidth="1233">
         <image>
             <Image url="@bgfront.png" />
         </image>
     </ImageView>
 
     <!-- Main Layout Container -->
-    <AnchorPane prefWidth="1233" prefHeight="760">
+    <AnchorPane fx:id="rootPane" prefWidth="1233" prefHeight="760">
         <!-- Top Contact Bar -->
         <HBox layoutY="0" prefHeight="30" prefWidth="1233" styleClass="top-bar">
             <children>
@@ -68,12 +68,18 @@
                     </padding>
                     <children>
                         <Button text="Home" styleClass="nav-button" />
-                        <Button text="Rendez_Vous" styleClass="nav-button" />
+                        <Button fx:id="ButtonRdv" text="Rendez_Vous" styleClass="nav-button" onAction="#handleRdvButtonAction" />
                         <Button fx:id="offresButton" text="Offres" styleClass="nav-button" onAction="#handleOffresButtonAction" />
-                        <Button text="suivi" styleClass="nav-button" />
-                        <Button text="Doctors" styleClass="nav-button" />
+                        <Button fx:id="SuiviDossier" text="suivi dossier médical" styleClass="nav-button" onAction="#handleSuiviButtonAction" />
+                        <Button fx:id="ButtonSerives" text="Services" styleClass="nav-button" onAction="#handleServiceButtonAction" />
                         <Button text="Blog" styleClass="nav-button" />
-                        <Button text="Contact" styleClass="nav-button" />
+                        <Button fx:id="ButtonRec" text="Réclamation" styleClass="nav-button" onAction="#handleRecButtonAction" />
+                        <!-- Bouton pour basculer le thème -->
+                        <Button fx:id="themeToggleButton" styleClass="theme-toggle-button" onAction="#toggleTheme">
+                            <graphic>
+                                <Label fx:id="themeIcon" text="🌙" styleClass="theme-icon" />
+                            </graphic>
+                        </Button>
 
                         <!-- Bouton Utilisateur avec menu -->
                         <VBox alignment="CENTER_RIGHT" spacing="5">
@@ -83,8 +89,8 @@
                                 </graphic>
                             </Button>
                             <VBox fx:id="userMenu" styleClass="user-menu" visible="false">
-                                <Button fx:id="editProfileButton" text="Modifier profil" styleClass="user-menu-button" onAction="#handleEditProfileAction" />
-                                <Button fx:id="logoutButton" text="Se déconnecter" styleClass="user-menu-button" onAction="#handleLogoutAction" />
+                                <Button fx:id="editProfileButton" text="Modifier profil" styleClass="user-menu-button" onAction="#goToUpdate" />
+                                <Button fx:id="logoutButton" text="Se déconnecter" styleClass="user-menu-button" onAction="#handleLogout" />
                             </VBox>
                         </VBox>
                     </children>

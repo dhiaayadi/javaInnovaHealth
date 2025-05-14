@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<?import controller.SignupController?>
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0"
+            prefWidth="800.0" xmlns="http://javafx.com/javafx/20.0.2" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.SignupController">
+    <stylesheets>
+        <URL value="@stylefront.css"/>
+    </stylesheets>
+
+    <!-- VBox principal pour centrer le conteneur -->
+    <VBox alignment="CENTER" spacing="30" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <!-- Conteneur du formulaire avec le logo à l'intérieur -->
+        <VBox alignment="CENTER" spacing="10" styleClass="form-container">
+            <!-- Logo à l'intérieur du formulaire -->
+            <ImageView fx:id="logoImage" fitHeight="400.0" fitWidth="400.0" preserveRatio="true">
+                <image>
+                    <Image url="@innova.png" />
+                </image>
+            </ImageView>
+
+            <Label text="Inscription" styleClass="form-title"/>
+
+            <GridPane hgap="20" vgap="15" alignment="CENTER">
+                <columnConstraints>
+                    <ColumnConstraints halignment="RIGHT" minWidth="120" prefWidth="120"/>
+                    <ColumnConstraints minWidth="250" prefWidth="250"/>
+                </columnConstraints>
+
+                <Label text="Nom" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="txtNom" promptText="Nom" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Prénom" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtPrenom" promptText="Prénom" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Âge" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="txtAge" promptText="Âge" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <Label text="Type" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <ComboBox fx:id="comboType" styleClass="form-combo" prefWidth="250" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="patient" />
+                            <String fx:value="medecin" />
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+
+                <Label text="Numéro de téléphone" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <TextField fx:id="txtNumeroTelephone" promptText="Numéro de téléphone" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+                <Label text="Email" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                <TextField fx:id="txtEmail" promptText="Email" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+                <Label text="Mot de passe" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+                <PasswordField fx:id="pwdMotDePasse" promptText="Mot de passe" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+            </GridPane>
+
+            <HBox spacing="20" alignment="CENTER">
+                <Button fx:id="btnSignup" text="S'inscrire" onAction="#handleSignup" styleClass="form-btn-submit"/>
+            </HBox>
+
+            <Label text="Ou connectez-vous avec :" styleClass="form-label" alignment="CENTER"/>
+
+            <HBox spacing="20" alignment="CENTER">
+                <!-- Google Logo -->
+                <ImageView fx:id="googleLogo" fitHeight="40.0" fitWidth="40.0" preserveRatio="true" onMouseClicked="#handleGoogleLogin">
+                    <image>
+                        <Image url="@google_logo.png" />
+                    </image>
+                </ImageView>
+                <!-- Facebook Logo -->
+                <ImageView fx:id="facebookLogo" fitHeight="40.0" fitWidth="40.0" preserveRatio="true" onMouseClicked="#handleFacebookLogin">
+                    <image>
+                        <Image url="@facebook_logo.png" />
+                    </image>
+                </ImageView>
+            </HBox>
+
+            <Hyperlink fx:id="loginLink" text="Déjà un compte ? Se connecter" onAction="#goToVerify" styleClass="hyperlink"/>
+        </VBox>
+    </VBox>
+</AnchorPane>

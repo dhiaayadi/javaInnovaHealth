@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novena Health - Payment</title>
+    <script src="https://js.stripe.com/v3/"></script>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+        #payment-form { margin-top: 20px; }
+        #card-element { border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; }
+        #payment-message { color: red; }
+        button { background-color: #ef4444; color: white; padding: 10px 20px; border: none; cursor: pointer; }
+        button:hover { background-color: #dc2626; }
+    </style>
+</head>
+<body>
+<h1>Novena Health - Complete Your Payment</h1>
+<form id="payment-form">
+    <div id="card-element"></div>
+    <button id="submit">Pay Now</button>
+    <div id="payment-message"></div>
+</form>
+
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const clientSecret = urlParams.get('client_secret');
+
+    const stripe = Stripe('pk_test_your_publishable_key'); // Replace with your Stripe publishable key
+    const elements = stripe.elements();
+    const cardElement = elements.create('card');
+    cardElement.mount('#card-element');
+
+    const form = document.getElementById('payment-form');
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        const { error, paymentIntent } = await stripe.confirmCardPayment(clientSecret, {
+            payment_method: {
+                card: cardElement,
+            },
+        });
+
+        const paymentMessage = document.getElementById('payment-message');
+        if (error) {
+            paymentMessage.textContent = error.message;
+        } else if (paymentIntent.status === 'succeeded') {
+            paymentMessage.style.color = 'green';
+            paymentMessage.textContent = 'Payment succeeded! Thank you for your purchase.';
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.image.*?>
+
+<VBox prefHeight="810.0" prefWidth="286.0" styleClass="right-bar" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.AdminMenuController">
+    <stylesheets>
+        <URL value="@style.css"/>
+    </stylesheets>
+
+    <children>
+        <!-- Logo Innova Health -->
+        <VBox alignment="CENTER" spacing="5">
+            <ImageView fitHeight="300.0" fitWidth="300.0" preserveRatio="true">
+                <image>
+                    <Image url="@logo.png" />
+                </image>
+            </ImageView>
+            <HBox alignment="CENTER" spacing="5">
+                <Label prefHeight="50.0" prefWidth="93.0" text="Innova" textFill="WHITE">
+                    <font>
+                        <Font name="System Bold" size="30.0"/>
+                    </font>
+                </Label>
+                <Label text="Health" textFill="WHITE">
+                    <font>
+                        <Font name="Cambria" size="30.0"/>
+                    </font>
+                </Label>
+            </HBox>
+        </VBox>
+
+        <!-- Dashboard Section -->
+        <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 10 0 20 30;" onMouseClicked="#toggleNavigation">
+            <ImageView fitHeight="20.0" fitWidth="20.0" preserveRatio="true">
+                <image>
+                    <Image url="@dashboard-icon.png" />
+                </image>
+            </ImageView>
+            <Label text="Sleek Dashboard" styleClass="dashboard-title">
+                <font>
+                    <Font name="System Bold" size="18.0"/>
+                </font>
+            </Label>
+        </HBox>
+
+        <!-- Navigation Buttons -->
+        <VBox fx:id="navButtonsContainer" prefHeight="163.0" prefWidth="435.0" spacing="5">
+            <children>
+                <Button fx:id="dashboardBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn" text="Dashboard" onAction="#handleDashboard"/>
+                <Button fx:id="homeBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn" text="Home" onAction="#handleHome"/>
+                <Button fx:id="servicesBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn" text="Services" onAction="#handleServicesButton"/>
+                <Button fx:id="rendezVousBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn" text="RendezVous" onAction="#handleRendezVousButton"/>
+                <Button fx:id="btnStatistiques" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn" text="Statistiques" onAction="#handleStatistiques"/>
+            </children>
+        </VBox>
+
+        <Pane prefHeight="302.0" prefWidth="286.0"/>
+        <Button mnemonicParsing="false" prefHeight="43.0" prefWidth="286.0" styleClass="nav-btn" text="Log Out" onAction="#handleLogout"/>
+    </children>
+</VBox> 

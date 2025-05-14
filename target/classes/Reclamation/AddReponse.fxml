@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="tn.esprit.controllers.reclamation.AddReponseController"
+      spacing="10" style="-fx-padding: 20;" prefWidth="500">
+
+    <Label fx:id="reclamationInfoLabel" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-wrap-text: true;"/>
+
+    <Separator/>
+
+    <Label style="-fx-font-weight: bold;" text="Response Content:"/>
+    <TextArea fx:id="contenuReponseArea" promptText="Enter your response here..."
+              style="-fx-wrap-text: true; -fx-pref-height: 200;"/>
+
+    <HBox spacing="10" style="-fx-alignment: center-right; -fx-padding: 10 0 0 0;">
+        <Button fx:id="cancelBtn" text="Cancel" style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-min-width: 80;"/>
+        <Button fx:id="saveBtn" text="Save" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-min-width: 80;"/>
+    </HBox>
+</VBox>

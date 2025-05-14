@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="tn.esprit.controllers.reclamation.client.AddReclamationController"
+            stylesheets="@../../gui/styles.css">
+
+    <top>
+        <!-- Top Contact Bar -->
+        <VBox>
+            <HBox layoutY="0" prefHeight="30" prefWidth="1233" styleClass="top-bar">
+                <children>
+                    <Label styleClass="top-bar-text" text="✉️ Aide@novenaHealth.com">
+                        <padding>
+                            <Insets left="50" />
+                        </padding>
+                    </Label>
+                    <Label styleClass="top-bar-text" text="📍 Address Ta-134/A, New York, USA" HBox.hgrow="ALWAYS">
+                        <padding>
+                            <Insets left="20" />
+                        </padding>
+                    </Label>
+                    <Label styleClass="top-bar-text" text="📞 Call Now: 823-4565-13456">
+                        <padding>
+                            <Insets right="50" />
+                        </padding>
+                    </Label>
+                </children>
+            </HBox>
+
+            <!-- Header with Navigation -->
+            <HBox layoutY="30" prefHeight="80" styleClass="header">
+                <children>
+                    <!-- Logo -->
+                    <HBox alignment="CENTER_LEFT">
+                        <padding>
+                            <Insets left="50" />
+                        </padding>
+                        <children>
+                            <Label styleClass="hospital-icon" text="🏥" />
+                            <Label styleClass="header-title" text="INNOVA HEALTH" />
+                        </children>
+                    </HBox>
+
+                    <!-- Navigation Menu -->
+                    <HBox alignment="CENTER" spacing="15" styleClass="nav-bar-container" HBox.hgrow="ALWAYS">
+                        <padding>
+                            <Insets bottom="10" right="50" top="10" />
+                        </padding>
+                        <children>
+                            <Button fx:id="homeButton" onAction="#handleHomeAction" styleClass="nav-button" text="Home">
+                                <graphic>
+                                    <Label styleClass="nav-icon" text="🏠" />
+                                </graphic>
+                            </Button>
+                            <Button fx:id="btnRendezVous" onAction="#openRendezVous" styleClass="nav-button" text="Rendez-Vous">
+                                <graphic>
+                                    <Label styleClass="nav-icon" text="📅" />
+                                </graphic>
+                            </Button>
+                            <Button fx:id="formationButton" onAction="#handleFormationButtonAction" styleClass="nav-button" text="Formations">
+                                <graphic>
+                                    <Label styleClass="nav-icon" text="🎓" />
+                                </graphic>
+                            </Button>
+                            <Button fx:id="reclamationButton" onAction="#handleReclamationButtonAction" styleClass="nav-button,active-nav" text="Réclamation">
+                                <graphic>
+                                    <Label styleClass="nav-icon" text="📝" />
+                                </graphic>
+                            </Button>
+                            <Button fx:id="dossierMedicalButton" onAction="#handleDossierMedicalAction" styleClass="nav-button" text="Dossier Médical">
+                                <graphic>
+                                    <Label styleClass="nav-icon" text="📋" />
+                                </graphic>
+                            </Button>
+                            <Button fx:id="servicesButton" onAction="#handleServicesAction" styleClass="nav-button" text="Services">
+                                <graphic>
+                                    <Label styleClass="nav-icon" text="🏥" />
+                                </graphic>
+                            </Button>
+                        </children>
+                    </HBox>
+                </children>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="content-area">
+            <VBox spacing="20" style="-fx-padding: 20;">
+                <!-- Title Section -->
+                <HBox alignment="CENTER_LEFT" style="-fx-background-color: #4a6baf; -fx-padding: 15;">
+                    <Label style="-fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold;" text="Nouvelle Réclamation">
+                        <graphic>
+                            <ImageView fitHeight="30.0" fitWidth="30.0">
+                                <Image url="@../../gui/img/reclamation.png"/>
+                            </ImageView>
+                        </graphic>
+                    </Label>
+                </HBox>
+
+                <!-- Form Content -->
+                <VBox spacing="15" style="-fx-background-color: white; -fx-padding: 20; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 0);">
+                    <GridPane hgap="15" vgap="15">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="30"/>
+                            <ColumnConstraints percentWidth="70"/>
+                        </columnConstraints>
+
+                        <Label text="Nom:" styleClass="form-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="nameField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Type:" styleClass="form-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="typeCombo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Image:" styleClass="form-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <HBox spacing="10" GridPane.rowIndex="2" GridPane.columnIndex="1">
+                            <Label fx:id="imageLabel" text="Aucune image sélectionnée"/>
+                            <Button fx:id="browseBtn" text="Parcourir..." styleClass="secondary-button"/>
+                        </HBox>
+
+                        <Label text="Commentaire:" styleClass="form-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <TextArea fx:id="commentaireArea" 
+                                 promptText="Entrez les détails de votre réclamation..."
+                                 prefRowCount="5"
+                                 wrapText="true"
+                                 GridPane.rowIndex="3" 
+                                 GridPane.columnIndex="1"/>
+                    </GridPane>
+
+                    <!-- Action Buttons -->
+                    <HBox spacing="10" alignment="CENTER_RIGHT" style="-fx-padding: 20 0 0 0;">
+                        <Button fx:id="cancelBtn" text="Annuler" styleClass="danger-button"/>
+                        <Button fx:id="saveBtn" text="Enregistrer" styleClass="success-button"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

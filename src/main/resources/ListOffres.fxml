@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Line?>
+
+<StackPane xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="controller.ListeOffreController"
+           stylesheets="@styles.css"
+           prefWidth="1233" prefHeight="760">
+
+    <!-- Background Image Layer -->
+    <ImageView fitHeight="760" fitWidth="1233">
+        <image>
+            <Image url="@bgfront.png" />
+        </image>
+    </ImageView>
+
+    <!-- Main Layout Container -->
+    <AnchorPane prefWidth="1233" prefHeight="760">
+        <!-- Top Contact Bar -->
+        <HBox layoutY="0" prefHeight="30" prefWidth="1233" styleClass="top-bar">
+            <children>
+                <Label text="✉️ Aide@novenaHealth.com" styleClass="top-bar-text">
+                    <padding>
+                        <Insets left="50" />
+                    </padding>
+                </Label>
+                <Label text="📍 Address Ta-134/A, New York, USA" styleClass="top-bar-text" HBox.hgrow="ALWAYS">
+                    <padding>
+                        <Insets left="20" />
+                    </padding>
+                </Label>
+                <Label text="📞 Call Now: 823-4565-13456" styleClass="top-bar-text">
+                    <padding>
+                        <Insets right="50" />
+                    </padding>
+                </Label>
+            </children>
+        </HBox>
+
+        <!-- Header Section with Logo and Navigation -->
+        <HBox layoutY="30" prefHeight="80" prefWidth="1233" styleClass="header">
+            <children>
+                <!-- Logo -->
+                <HBox alignment="CENTER_LEFT">
+                    <padding>
+                        <Insets left="50" />
+                    </padding>
+                    <children>
+                        <Label text="🏥" styleClass="hospital-icon" />
+                        <Label text="Novena" styleClass="header-title" />
+                    </children>
+                </HBox>
+
+                <!-- Navigation Menu -->
+                <HBox fx:id="navBar" alignment="CENTER" spacing="10" HBox.hgrow="ALWAYS" styleClass="nav-bar-container">
+                    <padding>
+                        <Insets right="50" top="10" bottom="10"/>
+                    </padding>
+                    <children>
+                        <Button fx:id="homeButton" text="Home" styleClass="nav-button" onAction="#handleHomeButtonAction" />
+                        <Button text="About" styleClass="nav-button" />
+                        <Button text="Offres" styleClass="nav-button" />
+                        <Button text="Department" styleClass="nav-button" />
+                        <Button text="Doctors" styleClass="nav-button" />
+                        <Button text="Blog" styleClass="nav-button" />
+                        <Button text="Contact" styleClass="nav-button" />
+
+                        <!-- Bouton Utilisateur avec menu -->
+                        <VBox alignment="CENTER_RIGHT" spacing="5">
+                            <Button fx:id="userButton" styleClass="user-button" onAction="#handleUserButtonAction">
+                                <graphic>
+                                    <Label text="👤" styleClass="user-icon" />
+                                </graphic>
+                            </Button>
+                            <VBox fx:id="userMenu" styleClass="user-menu" visible="false">
+                                <Button fx:id="editProfileButton" text="Modifier profil" styleClass="user-menu-button" onAction="#handleEditProfileAction" />
+                                <Button fx:id="logoutButton" text="Se déconnecter" styleClass="user-menu-button" onAction="#handleLogoutAction" />
+                            </VBox>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </HBox>
+
+        <!-- Main Content Section -->
+        <VBox layoutX="100" layoutY="180" spacing="25" styleClass="content-container">
+            <children>
+                <!-- Tagline with Red Line -->
+                <HBox alignment="CENTER_LEFT" spacing="15" styleClass="tagline-container">
+                    <children>
+                        <Line styleClass="tagline-line" startX="0" startY="0" endX="48" endY="0" />
+                        <Label text="NOS OFFRES EXCLUSIVES" styleClass="tagline" />
+                    </children>
+                </HBox>
+
+                <!-- Main Title -->
+                <VBox spacing="5">
+                    <children>
+                        <Label text="Découvrez nos" styleClass="main-title" />
+                        <Label text="Promotions Spéciales" styleClass="main-title" />
+                    </children>
+                </VBox>
+
+                <!-- Description -->
+                <VBox spacing="5" prefWidth="500">
+                    <children>
+                        <Label text="Profitez de remises exceptionnelles sur nos services de santé" styleClass="description" />
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+
+        <!-- Zone de défilement des offres -->
+        <ScrollPane fx:id="scrollPane" layoutX="50" layoutY="360" prefWidth="1133" prefHeight="400" styleClass="scroll-pane">
+            <content>
+                <!-- Wrap GridPane in a VBox to center it -->
+                <VBox alignment="CENTER" styleClass="offers-container">
+                    <GridPane fx:id="offersGrid" styleClass="offers-grid" />
+                </VBox>
+            </content>
+        </ScrollPane>
+
+        <!-- Bouton Panier et Checkout (position fixe à droite) -->
+        <HBox layoutX="1050" layoutY="650" spacing="10" alignment="CENTER">
+            <children>
+                <StackPane alignment="CENTER">
+                    <children>
+                        <Button fx:id="cartButton" styleClass="cart-button" onAction="#handleCartButtonAction">
+                            <graphic>
+                                <HBox spacing="5" alignment="CENTER">
+                                    <Label text="🛒" styleClass="cart-icon" />
+                                    <Label text="Panier" styleClass="cart-label" />
+                                </HBox>
+                            </graphic>
+                        </Button>
+                        <Label fx:id="cartBadge" text="0" styleClass="cart-badge" />
+                    </children>
+                </StackPane>
+                <Button fx:id="checkoutButton" text="Checkout" styleClass="checkout-button" onAction="#handleCheckoutButtonAction" />
+            </children>
+        </HBox>
+    </AnchorPane>
+</StackPane>

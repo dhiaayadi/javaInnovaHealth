@@ -1,0 +1,231 @@
+/* Styles de base */
+.root {
+    -fx-font-family: 'Arial';
+    -fx-base: #f0f0f0;
+}
+
+/* Barre latérale */
+.right-bar {
+    -fx-background-color: linear-gradient(to bottom, #2c3e50, #3498db);
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);
+}
+
+.nav-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 0 0 30px;
+    -fx-border-radius: 0;
+    -fx-background-radius: 0;
+    -fx-cursor: hand;
+}
+
+.nav-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-text-fill: #ecf0f1;
+}
+
+/* Titres */
+.form-title {
+    -fx-text-fill: #2c3e50;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 2, 0, 0, 1);
+}
+
+.form-label {
+    -fx-text-fill: #2c3e50;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* Champs de formulaire */
+.form-textfield {
+    -fx-background-color: white;
+    -fx-border-color: #bdc3c7;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 8px;
+    -fx-font-size: 14px;
+}
+
+.form-textfield:focused {
+    -fx-border-color: #3498db;
+    -fx-effect: dropshadow(three-pass-box, rgba(52,152,219,0.3), 5, 0, 0, 0);
+}
+
+/* Boutons */
+.form-btn {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4px;
+    -fx-padding: 8px 16px;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 2, 0, 0, 1);
+}
+
+.form-btn:hover {
+    -fx-background-color: #2980b9;
+}
+
+.form-btn-submit {
+    -fx-background-color: #2ecc71;
+    -fx-min-width: 150px;
+}
+
+.form-btn-submit:hover {
+    -fx-background-color: #27ae60;
+}
+
+.form-btn-cancel {
+    -fx-background-color: #e74c3c;
+    -fx-min-width: 150px;
+}
+
+.form-btn-cancel:hover {
+    -fx-background-color: #c0392b;
+}
+
+/* ComboBox */
+.form-combo {
+    -fx-background-color: white;
+    -fx-border-color: #bdc3c7;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 4px;
+    -fx-font-size: 14px;
+}
+
+.form-combo .list-cell {
+    -fx-padding: 8px;
+}
+
+/* Dashboard title */
+.dashboard-title {
+    -fx-text-fill: white;
+    -fx-padding: 10 0 10 0;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+/* Style pour les boutons de modification/suppression */
+.button-modifier {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 5 10 5 10;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+
+.button-modifier:hover {
+    -fx-background-color: #2980b9;
+}
+
+.button-supprimer {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 5 10 5 10;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+
+.button-supprimer:hover {
+    -fx-background-color: #c0392b;
+}
+
+/* Style pour le tableau */
+.form-table {
+    -fx-padding: 10px;
+    -fx-background-color: white;
+    -fx-border-color: #ddd;
+    -fx-border-radius: 5px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+.form-table .column-header {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-border-color: #2980b9;
+}
+
+.form-table .column-header-background {
+    -fx-background-color: transparent;
+}
+
+.form-table .table-row-cell {
+    -fx-border-color: #ecf0f1;
+    -fx-table-cell-border-color: #ecf0f1;
+}
+
+.form-table .table-row-cell:odd {
+    -fx-background-color: #f9f9f9;
+}
+
+.form-table .table-row-cell:even {
+    -fx-background-color: white;
+}
+
+.form-table .table-row-cell:selected {
+    -fx-background-color: #d6eaf8;
+    -fx-text-fill: #2c3e50;
+}
+
+/* Style pour les labels d'erreur */
+.error-label {
+    -fx-text-fill: #e74c3c;
+    -fx-font-size: 12px;
+    -fx-font-weight: normal;
+}
+
+/* Style pour la recherche */
+.search-field {
+    -fx-pref-height: 35px;
+    -fx-font-size: 14px;
+    -fx-background-color: #ffffff;
+    -fx-border-color: #3498db;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 0 10 0 10;
+}
+
+.search-field:focused {
+    -fx-border-color: #2980b9;
+    -fx-effect: dropshadow(three-pass-box, rgba(52,152,219,0.5), 5, 0, 0, 0);
+}
+
+/* Style pour les prédictions */
+.prediction-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #2c3e50;
+    -fx-wrap-text: true;
+    -fx-max-width: 600px;
+    -fx-padding: 10px;
+    -fx-background-color: #e8f4fc;
+    -fx-background-radius: 5px;
+    -fx-border-color: #3498db;
+    -fx-border-radius: 5px;
+}
+
+/* Style pour l'image dans le tableau */
+.table-image {
+    -fx-fit-height: 50px;
+    -fx-fit-width: 50px;
+    -fx-preserve-ratio: true;
+}
+
+/* Style pour le bouton d'analyse ML */
+.ml-btn {
+    -fx-background-color: #9b59b6;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-min-width: 200px;
+}
+
+.ml-btn:hover {
+    -fx-background-color: #8e44ad;
+}

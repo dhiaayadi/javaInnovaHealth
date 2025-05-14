@@ -1,31 +1,24 @@
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/Test/mainFX.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/controller/HelloController.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/controller/addCategorieController.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/controller/addFormationController.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/controller/gestionCategorieController.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/controller/gestionFormationController.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/controller/inscriptionController.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/controller/itemCategorieController.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/controller/itemFormationController.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/controller/itemInscritBackController.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/controller/itemInscritFrontController.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/controller/listCategorieController.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/controller/listFormationController.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/controller/listFormationFrontCardController.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/controller/listFormationFrontController.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/controller/listFormationInscritBackController.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/controller/listFormationInscritFrontController.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/controller/updateCategorieController.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/controller/updateFormationController.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/controller/updateInscritFrontController.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/entities/Categorie.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/entities/CrudCategorie.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/entities/CrudFormation.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/entities/CrudInscriptionFormation.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/entities/Formation.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/entities/InscriptionFormation.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/module-info.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/services/ServiceCategorie.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/services/ServiceFormation.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/services/ServiceInscriptionFormation.java
-/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/utils/MyDB.java
+C:\Users\Dhia\Desktop\esprit\ProjetPiDev3A39\src\main\java\controller\AjouterSponsorController.java
+C:\Users\Dhia\Desktop\esprit\ProjetPiDev3A39\src\main\java\controller\CommandeController.java
+C:\Users\Dhia\Desktop\esprit\ProjetPiDev3A39\src\main\java\controller\DashboardController.java
+C:\Users\Dhia\Desktop\esprit\ProjetPiDev3A39\src\main\java\controller\home.java
+C:\Users\Dhia\Desktop\esprit\ProjetPiDev3A39\src\main\java\controller\homeFrontController.java
+C:\Users\Dhia\Desktop\esprit\ProjetPiDev3A39\src\main\java\controller\ListeCommandeController.java
+C:\Users\Dhia\Desktop\esprit\ProjetPiDev3A39\src\main\java\controller\ListeOffreController.java
+C:\Users\Dhia\Desktop\esprit\ProjetPiDev3A39\src\main\java\controller\OffreController.java
+C:\Users\Dhia\Desktop\esprit\ProjetPiDev3A39\src\main\java\controller\SponsorTableController.java
+C:\Users\Dhia\Desktop\esprit\ProjetPiDev3A39\src\main\java\controller\StatistiqueController.java
+C:\Users\Dhia\Desktop\esprit\ProjetPiDev3A39\src\main\java\entite\commande.java
+C:\Users\Dhia\Desktop\esprit\ProjetPiDev3A39\src\main\java\entite\Offre.java
+C:\Users\Dhia\Desktop\esprit\ProjetPiDev3A39\src\main\java\entite\Personne.java
+C:\Users\Dhia\Desktop\esprit\ProjetPiDev3A39\src\main\java\entite\Sponsor.java
+C:\Users\Dhia\Desktop\esprit\ProjetPiDev3A39\src\main\java\service\commandeService.java
+C:\Users\Dhia\Desktop\esprit\ProjetPiDev3A39\src\main\java\service\IService.java
+C:\Users\Dhia\Desktop\esprit\ProjetPiDev3A39\src\main\java\service\OffreService.java
+C:\Users\Dhia\Desktop\esprit\ProjetPiDev3A39\src\main\java\service\PersonneService.java
+C:\Users\Dhia\Desktop\esprit\ProjetPiDev3A39\src\main\java\service\RecommendationModelTrainer.java
+C:\Users\Dhia\Desktop\esprit\ProjetPiDev3A39\src\main\java\service\RecommendationService.java
+C:\Users\Dhia\Desktop\esprit\ProjetPiDev3A39\src\main\java\service\SponsorService.java
+C:\Users\Dhia\Desktop\esprit\ProjetPiDev3A39\src\main\java\test\Main.java
+C:\Users\Dhia\Desktop\esprit\ProjetPiDev3A39\src\main\java\util\DataSource.java
+C:\Users\Dhia\Desktop\esprit\ProjetPiDev3A39\src\main\java\utils\ArduinoManager.java

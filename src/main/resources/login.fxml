@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+
+<AnchorPane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0"
+            prefWidth="800.0" xmlns="http://javafx.com/javafx/20.0.2" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="Controllers.LoginController">
+    <stylesheets>
+        <URL value="@stylefront.css"/>
+    </stylesheets>
+
+    <!-- VBox principal pour centrer le conteneur -->
+    <VBox alignment="CENTER" spacing="30" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+        <!-- Conteneur du formulaire avec le logo à l'intérieur -->
+        <VBox alignment="CENTER" spacing="10" styleClass="form-container">
+            <!-- Logo à l'intérieur du formulaire -->
+            <ImageView fx:id="logoImage" fitHeight="400.0" fitWidth="400.0" preserveRatio="true">
+                <image>
+                    <Image url="@innova.png" />
+                </image>
+            </ImageView>
+
+            <Label text="Connexion" styleClass="form-title"/>
+
+            <GridPane hgap="20" vgap="15" alignment="CENTER">
+                <columnConstraints>
+                    <ColumnConstraints halignment="RIGHT" minWidth="120" prefWidth="120"/>
+                    <ColumnConstraints minWidth="250" prefWidth="250"/>
+                </columnConstraints>
+
+                <Label text="Email" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="txtEmail" promptText="Email" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Mot de passe" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <PasswordField fx:id="txtPassword" promptText="Mot de passe" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <!-- Captcha -->
+                <Label text="Vérification humaine" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <VBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <ImageView fx:id="captchaImage" fitWidth="150" fitHeight="50" preserveRatio="false"/>
+                        <Button fx:id="refreshCaptchaButton" text="Rafraîchir" onAction="#refreshCaptcha" styleClass="form-btn-secondary"/>
+                    </HBox>
+                    <TextField fx:id="txtCaptcha" promptText="Entrez le texte du captcha"/>
+                </VBox>
+            </GridPane>
+
+            <HBox spacing="20" alignment="CENTER">
+                <Button text="Se connecter" onAction="#handleLogin" styleClass="form-btn-submit"/>
+                <Button text="Reconnaissance faciale" onAction="#loginWithFace" styleClass="form-btn-submit"/>
+            </HBox>
+
+            <Hyperlink fx:id="inscButton" text="Vous n'avez pas un compte ? S'inscrire ici" onAction="#goTosign" styleClass="hyperlink"/>
+            <Hyperlink fx:id="forgotPasswordButton" text="Mot de passe oublié ?" onAction="#handleForgotPassword" styleClass="hyperlink"/>
+        </VBox>
+    </VBox>
+</AnchorPane>

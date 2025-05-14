@@ -1,0 +1,209 @@
+/* Variables globales pour les couleurs */
+.root {
+    -fx-font-family: "Arial", sans-serif;
+    -primary-color: #4a90e2; /* Bleu plus clair pour contraste */
+    -accent-color: #ff6b6b; /* Rouge plus doux */
+    -text-color: #d1d5db; /* Gris clair pour le texte */
+    -background-light: #2d3748; /* Gris foncé pour les éléments secondaires */
+    -white: #1a202c; /* Fond sombre principal */
+    -hover-darken: #ff8787; /* Rouge plus clair pour survol */
+}
+
+/* ===================== Barre de contact supérieure ===================== */
+.top-bar {
+    -fx-background-color: -background-light; /* Gris foncé */
+    -fx-alignment: center;
+    -fx-padding: 8px 0;
+}
+
+.top-bar-text {
+    -fx-text-fill: -text-color; /* Gris clair */
+    -fx-font-size: 12px;
+    -fx-padding: 0 10px;
+}
+
+/* ===================== En-tête ===================== */
+.header {
+    -fx-background-color: -white; /* Fond sombre */
+    -fx-effect: dropshadow(gaussian, rgba(255, 255, 255, 0.1), 10, 0, 0, 2); /* Ombre blanche légère */
+    -fx-padding: 10px 0;
+}
+
+.hospital-icon {
+    -fx-font-size: 28px;
+    -fx-text-fill: -accent-color; /* Rouge */
+}
+
+.header-title {
+    -fx-text-fill: -primary-color; /* Bleu clair */
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 0 10px;
+}
+
+/* ===================== Menu de navigation ===================== */
+.nav-bar-container {
+    -fx-background-color: transparent;
+    -fx-padding: 0 20px 0 0;
+    -fx-alignment: center-right;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -text-color; /* Gris clair */
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-padding: 6px 12px;
+    -fx-cursor: hand;
+    -fx-background-radius: 20px;
+}
+
+.nav-button:hover {
+    -fx-text-fill: -primary-color; /* Bleu clair */
+    -fx-background-color: -background-light; /* Gris foncé */
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+    -fx-transition: background-color 0.2s, text-fill 0.2s, scale-x 0.2s, scale-y 0.2s;
+}
+
+.active-nav {
+    -fx-text-fill: -white; /* Fond sombre */
+    -fx-background-color: -accent-color; /* Rouge */
+    -fx-background-radius: 20px;
+}
+
+/* ===================== Contenu principal ===================== */
+.content-container {
+    -fx-alignment: top-left;
+    -fx-max-width: 600px;
+    -fx-background-color: transparent; /* Fond transparent pour intégrer avec le StackPane */
+}
+
+.tagline-container {
+    -fx-alignment: center-left;
+}
+
+.tagline-line {
+    -fx-stroke: -accent-color; /* Rouge */
+    -fx-stroke-width: 3;
+}
+
+.tagline {
+    -fx-text-fill: -primary-color; /* Bleu clair */
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.main-title {
+    -fx-text-fill: -primary-color; /* Bleu clair */
+    -fx-font-size: 48px;
+    -fx-font-weight: bold;
+}
+
+.description {
+    -fx-text-fill: -text-color; /* Gris clair */
+    -fx-font-size: 16px;
+    -fx-line-spacing: 2px;
+}
+
+/* Bouton de prise de rendez-vous */
+.appointment-button {
+    -fx-background-color: -accent-color; /* Rouge */
+    -fx-text-fill: -white; /* Fond sombre */
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 12px 24px;
+    -fx-background-radius: 50px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(255, 255, 255, 0.15), 5, 0, 0, 2); /* Ombre blanche légère */
+}
+
+.appointment-button:hover {
+    -fx-background-color: -hover-darken; /* Rouge plus clair */
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+    -fx-transition: background-color 0.2s, scale-x 0.2s, scale-y 0.2s;
+}
+
+.button-arrow {
+    -fx-text-fill: -white; /* Fond sombre */
+    -fx-font-size: 16px;
+    -fx-padding: 0 0 0 8px;
+}
+
+/* ===================== Bouton utilisateur et menu déroulant ===================== */
+.user-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 50%;
+    -fx-padding: 6px;
+    -fx-cursor: hand;
+}
+
+.user-button:hover {
+    -fx-background-color: -background-light; /* Gris foncé */
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+    -fx-transition: background-color 0.2s, scale-x 0.2s, scale-y 0.2s;
+}
+
+.user-icon {
+    -fx-font-size: 20px;
+    -fx-text-fill: -text-color; /* Gris clair */
+}
+
+.user-menu {
+    -fx-background-color: -background-light; /* Gris foncé */
+    -fx-border-color: #4a5568; /* Gris moyen */
+    -fx-border-width: 1;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(255, 255, 255, 0.15), 8, 0, 0, 2); /* Ombre blanche légère */
+}
+
+.user-menu-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -text-color; /* Gris clair */
+    -fx-font-size: 12px;
+    -fx-padding: 6px 12px;
+    -fx-cursor: hand;
+    -fx-background-radius: 3px;
+}
+
+.user-menu-button:hover {
+    -fx-background-color: -white; /* Fond sombre */
+    -fx-text-fill: -primary-color; /* Bleu clair */
+    -fx-transition: background-color 0.2s, text-fill 0.2s;
+}
+
+/* ===================== Bouton de bascule de thème ===================== */
+.theme-toggle-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 50%;
+    -fx-padding: 6px;
+    -fx-cursor: hand;
+}
+
+.theme-toggle-button:hover {
+    -fx-background-color: -background-light; /* Gris foncé */
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+    -fx-transition: background-color 0.2s, scale-x 0.2s, scale-y 0.2s;
+}
+
+.theme-icon {
+    -fx-font-size: 20px;
+    -fx-text-fill: -text-color; /* Gris clair */
+}
+
+/* ===================== Label de bienvenue ===================== */
+.welcome-label {
+    -fx-text-fill: -primary-color; /* Bleu clair */
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* ===================== Image du médecin ===================== */
+#doctorImage {
+    -fx-effect: dropshadow(gaussian, rgba(255, 255, 255, 0.2), 10, 0, 0, 2); /* Ombre blanche pour contraste */
+}

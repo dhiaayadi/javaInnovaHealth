@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Line?>
+
+<StackPane xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="Controllers.AcceuilController"
+           stylesheets="@styles.css">
+    <!-- Image de fond adaptable -->
+    <ImageView fx:id="backgroundImage" preserveRatio="true" pickOnBounds="true">
+        <image>
+            <Image url="images/bg/slider-bg-1.jpg" />
+        </image>
+    </ImageView>
+
+    <!-- Conteneur principal -->
+    <AnchorPane fx:id="rootPane">
+        <children>
+            <!-- Barre de contact supérieure -->
+            <HBox AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" prefHeight="30" styleClass="top-bar">
+                <children>
+                    <Label fx:id="lblBienvenue" styleClass="active-nav"/>
+                    <Label text="✉️ Aide@novenaHealth.com" styleClass="top-bar-text">
+                        <padding>
+                            <Insets left="50" />
+                        </padding>
+                    </Label>
+                    <Label text="📍 Address Ta-134/A, New York, USA" styleClass="top-bar-text" HBox.hgrow="ALWAYS">
+                        <padding>
+                            <Insets left="20" />
+                        </padding>
+                    </Label>
+                    <Label text="📞 Call Now: 823-4565-13456" styleClass="top-bar-text">
+                        <padding>
+                            <Insets right="50" />
+                        </padding>
+                    </Label>
+                </children>
+            </HBox>
+
+            <!-- En-tête avec logo et navigation -->
+            <HBox AnchorPane.topAnchor="30" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" prefHeight="80" styleClass="header">
+                <children>
+                    <!-- Logo -->
+                    <HBox alignment="CENTER_LEFT">
+                        <padding>
+                            <Insets left="50" />
+                        </padding>
+                        <children>
+                            <Label text="🏥" styleClass="hospital-icon" />
+                            <Label text="INNOVA HEALTH" styleClass="header-title" />
+                        </children>
+                    </HBox>
+
+                    <!-- Dans la HBox de la barre de navigation -->
+                    <HBox alignment="CENTER_RIGHT" spacing="5" HBox.hgrow="ALWAYS" styleClass="nav-bar-container" fx:id="navBarContainer">
+                        <padding>
+                            <Insets right="20" top="10" bottom="10" />
+                        </padding>
+                        <children>
+                            <Button text="Home" styleClass="nav-button" />
+                            <Button text="About" styleClass="nav-button" />
+                            <Button fx:id="offresButton" text="Offres" styleClass="nav-button" />
+                            <Button text="Department" styleClass="nav-button" />
+                            <Button text="Doctors" styleClass="nav-button" />
+                            <Button text="Blog" styleClass="nav-button" />
+                            <Button text="Contact" styleClass="nav-button" />
+                            <!-- Bouton pour basculer le thème -->
+                            <Button fx:id="themeToggleButton" styleClass="theme-toggle-button" onAction="#toggleTheme">
+                                <graphic>
+                                    <Label fx:id="themeIcon" text="🌙" styleClass="theme-icon" />
+                                </graphic>
+                            </Button>
+                            <!-- Bouton utilisateur -->
+                            <VBox alignment="CENTER_RIGHT" spacing="5">
+                                <Button fx:id="userButton" styleClass="user-button" onAction="#handleUserButtonAction">
+                                    <graphic>
+                                        <Label text="👤" styleClass="user-icon" />
+                                    </graphic>
+                                </Button>
+                                <VBox fx:id="userMenu" styleClass="user-menu" visible="false" managed="false">
+                                    <Button fx:id="editProfileButton" text="Modifier profil" styleClass="user-menu-button" onAction="#goToUpdate" />
+                                    <Button fx:id="logoutButton" text="Se déconnecter" styleClass="user-menu-button" onAction="#handleLogout" />
+                                </VBox>
+                            </VBox>
+                        </children>
+                    </HBox>
+                </children>
+            </HBox>
+
+            <!-- Contenu principal -->
+            <VBox AnchorPane.topAnchor="180" AnchorPane.leftAnchor="100" AnchorPane.rightAnchor="100" spacing="25" styleClass="content-container">
+                <children>
+                    <!-- Slogan avec ligne rouge -->
+                    <HBox alignment="CENTER_LEFT" spacing="15" styleClass="tagline-container">
+                        <children>
+                            <Line styleClass="tagline-line" startX="0" startY="0" endX="48" endY="0" />
+                            <Label text="TOTAL HEALTH CARE SOLUTION" styleClass="tagline" />
+                        </children>
+                    </HBox>
+
+                    <!-- Titre principal -->
+                    <VBox spacing="5">
+                        <children>
+                            <Label text="Your Most Trusted." styleClass="main-title" />
+                            <Label text="Health Partner" styleClass="main-title" />
+                        </children>
+                    </VBox>
+
+                    <!-- Description -->
+                    <VBox spacing="5" maxWidth="500">
+                        <children>
+                            <Label text="A repudiandae ipsam labore ipsa voluptatum quidem quae laudantium quisquam"
+                                   styleClass="description" wrapText="true" />
+                            <Label text="aperiam maiores sunt fugit, deserunt rem suscipit placeat."
+                                   styleClass="description" wrapText="true" />
+                        </children>
+                    </VBox>
+
+                    <!-- Bouton de prise de rendez-vous -->
+                    <Button text="MAKE APPOINTMENT" styleClass="appointment-button">
+                        <graphic>
+                            <Label text="→" styleClass="button-arrow" />
+                        </graphic>
+                    </Button>
+                </children>
+            </VBox>
+        </children>
+    </AnchorPane>
+</StackPane>

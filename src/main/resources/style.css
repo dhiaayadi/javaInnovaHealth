@@ -1,0 +1,227 @@
+/* Styles de base */
+.root {
+    -fx-font-family: 'Roboto', 'Arial', sans-serif;
+    -fx-base: #F5F7FA;
+    -fx-background-color: #FFFFFF;
+}
+
+/* Barre latérale */
+.right-bar {
+    -fx-background-color: linear-gradient(to bottom, #4A90E2, #2E6DA4);
+}
+
+/* Boutons de navigation */
+.nav-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 16px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 0 0 30px;
+    -fx-border-radius: 0;
+    -fx-background-radius: 0;
+}
+
+.nav-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Titres */
+.form-title {
+    -fx-text-fill: #2E6DA4;
+    -fx-font-weight: bold;
+    -fx-font-size: 24px;
+}
+
+.dashboard-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-padding: 15px 0;
+}
+
+/* Labels */
+.form-label {
+    -fx-text-fill: #2E6DA4;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* Champs de formulaire */
+.form-textfield {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D1D5DB;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px;
+    -fx-font-size: 14px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 5, 0, 0, 2);
+}
+
+.form-textfield:focused {
+    -fx-border-color: #4A90E2;
+    -fx-border-width: 2px;
+}
+
+/* Boutons */
+.form-btn {
+    -fx-background-color: #4A90E2;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px 20px;
+    -fx-font-size: 14px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 5, 0, 0, 2);
+}
+
+.form-btn:hover {
+    -fx-background-color: #357ABD;
+}
+
+.form-btn-submit {
+    -fx-background-color: #2ECC71;
+    -fx-min-width: 150px;
+}
+
+.form-btn-submit:hover {
+    -fx-background-color: #27AE60;
+}
+
+.form-btn-cancel {
+    -fx-background-color: #E74C3C;
+    -fx-min-width: 150px;
+}
+
+.form-btn-cancel:hover {
+    -fx-background-color: #C0392B;
+}
+
+/* ComboBox */
+.form-combo {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D1D5DB;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 6px;
+    -fx-font-size: 14px;
+}
+
+.form-combo .list-cell {
+    -fx-padding: 10px;
+    -fx-text-fill: #2E6DA4;
+}
+
+/* Label fichier */
+.file-label {
+    -fx-text-fill: #7F8C8D;
+    -fx-font-style: italic;
+    -fx-font-size: 13px;
+    -fx-padding: 8px 0;
+}
+
+/* TableView */
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D1D5DB;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 5, 0, 0, 2);
+}
+
+.table-view .column-header {
+    -fx-background-color: #4A90E2;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER;
+    -fx-padding: 10px;
+}
+
+.table-view .table-cell {
+    -fx-text-fill: #2E6DA4;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER;
+    -fx-padding: 10px;
+    -fx-border-color: #E5E7EB;
+}
+
+.table-row-cell {
+    -fx-background-color: #FFFFFF;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #F0F5FF;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #D6EAF8;
+    -fx-text-fill: #2E6DA4;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #4A90E2;
+}
+
+.table-view .filler {
+    -fx-background-color: #4A90E2;
+}
+
+/* Styles pour PieChart (Répartition des utilisateurs) */
+.pie-patients {
+    -fx-pie-color: #4A90E2; /* Bleu médical pour Patients */
+}
+
+.pie-medecins {
+    -fx-pie-color: #2ECC71; /* Vert santé pour Médecins */
+}
+
+.pie-admins {
+    -fx-pie-color: #E74C3C; /* Rouge doux pour Admins */
+}
+
+.chart {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D1D5DB;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 5, 0, 0, 2);
+}
+
+.chart-legend {
+    -fx-background-color: #F5F7FA;
+    -fx-border-color: #D1D5DB;
+    -fx-border-radius: 6px;
+    -fx-padding: 10px;
+}
+
+.chart-pie-label {
+    -fx-font-size: 12px;
+    -fx-fill: #2E6DA4;
+    -fx-font-weight: bold;
+}
+
+/* Styles pour LineChart (Inscriptions mensuelles) */
+.chart-series-line {
+    -fx-stroke: #4A90E2; /* Ligne bleue médicale */
+    -fx-stroke-width: 2px;
+}
+
+.default-color0.chart-line-symbol {
+    -fx-background-color: #4A90E2, #FFFFFF; /* Points bleus avec contour blanc */
+    -fx-background-radius: 5px;
+    -fx-background-insets: 0, 2;
+    -fx-shape: "M5,0 L10,10 L0,10 Z"; /* Forme de triangle pour les points */
+}
+
+.axis-label {
+    -fx-text-fill: #2E6DA4;
+    -fx-font-size: 14px;
+}
+
+.axis {
+    -fx-tick-label-fill: #2E6DA4;
+    -fx-tick-label-font-size: 12px;
+}
+
+.axis .tick-label {
+    -fx-rotate: 45; /* Rotation des étiquettes pour une meilleure lisibilité */
+}

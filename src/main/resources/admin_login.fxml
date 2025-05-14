@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="Controllers.AdminLoginController" spacing="10" alignment="CENTER">
+    <Label text="Connexion Administrateur" style="-fx-font-size: 16px;" />
+    <TextField fx:id="adminEmail" promptText="Email administrateur" />
+    <TextField fx:id="adminPassword" promptText="Mot de passe" />
+    <Button text="Se connecter au back-office" onAction="#handleAdminLogin" />
+    <Button text="Retour" onAction="#handleBackToLogin" />
+</VBox>

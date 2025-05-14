@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tn.esprit.controllers.DossierMedicale.ShowDossierMedicaleController">
+
+    <top>
+        <fx:include source="../CommonHeader.fxml" />
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background: #f5f7fa;">
+            <VBox style="-fx-padding: 25; -fx-spacing: 20; -fx-background-color: #f5f7fa;">
+                <!-- Patient Header Section -->
+                <HBox spacing="25" style="-fx-background-color: white; -fx-padding: 20; -fx-border-radius: 10; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 5, 0, 0);">
+                    <StackPane>
+                        <Circle fill="#e3f2fd" radius="60" />
+                        <VBox spacing="5">
+                            <Label style="-fx-font-weight: bold;" text="Attached Image:" />
+                            <VBox fx:id="imageContainer" style="-fx-alignment: center; -fx-padding: 10; -fx-background-color: #f5f5f5; -fx-border-color: #ddd; -fx-border-radius: 5;">
+                                <ImageView fx:id="imageView" fitHeight="120" fitWidth="120" preserveRatio="true" />
+                            </VBox>
+                            <Button fx:id="downloadDossierBtn" text="Télécharger le dossier (PDF)"
+                                    style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+                        </VBox>
+                    </StackPane>
+
+                    <VBox spacing="8">
+                        <Label fx:id="patientNameLabel" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1976d2;" />
+                        <Label fx:id="dossierIdLabel" style="-fx-font-size: 16px; -fx-text-fill: #555;" />
+
+                        <HBox spacing="25">
+                            <VBox spacing="5">
+                                <Label style="-fx-font-weight: bold; -fx-text-fill: #555;" text="Date de création:" />
+                                <Label fx:id="dateLabel" style="-fx-text-fill: #333;" />
+                            </VBox>
+                            <VBox spacing="5">
+                                <Label style="-fx-font-weight: bold; -fx-text-fill: #555;" text="Groupe sanguin:" />
+                                <Label fx:id="bloodLabel" style="-fx-font-weight: bold; -fx-text-fill: #d32f2f;" />
+                            </VBox>
+                        </HBox>
+                    </VBox>
+               <VBox prefHeight="200.0" prefWidth="100.0">
+                  <children>
+                     <ImageView fitHeight="150.0" fx:id="imageview" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                        <image>
+                         </image>
+                     </ImageView>
+                     <HBox prefHeight="100.0" prefWidth="200.0">
+                        <children>
+                           <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Scan me  !" />
+                        </children>
+                     </HBox>
+                  </children>
+               </VBox>
+                </HBox>
+
+                <!-- Medical Information Section -->
+                <VBox style="-fx-background-color: white; -fx-padding: 20; -fx-border-radius: 10; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 5, 0, 0);">
+                    <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1976d2; -fx-padding: 0 0 10 0;" text="Informations Médicales" />
+
+                    <GridPane hgap="20" vgap="15">
+                        <columnConstraints>
+                            <ColumnConstraints halignment="RIGHT" percentWidth="25" />
+                            <ColumnConstraints percentWidth="75" />
+                        </columnConstraints>
+
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #555;" text="Allergies:" GridPane.rowIndex="0" />
+                        <TextArea fx:id="allergiesArea" editable="false" style="-fx-border-color: #e0e0e0; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 5;" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #555;" text="Antécédents:" GridPane.rowIndex="1" />
+                        <TextArea fx:id="antecedentsArea" editable="false" style="-fx-border-color: #e0e0e0; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 5;" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #555;" text="Traitements:" GridPane.rowIndex="2" />
+                        <TextArea fx:id="traitementsArea" editable="false" style="-fx-border-color: #e0e0e0; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 5;" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #555;" text="Notes:" GridPane.rowIndex="3" />
+                        <TextArea fx:id="notesArea" editable="false" style="-fx-border-color: #e0e0e0; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 5;" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <rowConstraints>
+                     <RowConstraints />
+                     <RowConstraints />
+                     <RowConstraints />
+                     <RowConstraints />
+                  </rowConstraints>
+                    </GridPane>
+                </VBox>
+
+                <!-- Reports Section -->
+                <VBox style="-fx-background-color: white; -fx-padding: 20; -fx-border-radius: 10; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 5, 0, 0);">
+                    <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-padding: 0 0 15 0;">
+                        <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1976d2;" text="Rapports Médicaux" />
+                        <Button fx:id="addRapportBtn" onAction="#addRapport" style="-fx-background-color: #1976d2; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 5 15; -fx-background-radius: 5;" text="+ Ajouter Rapport" />
+                    </HBox>
+
+                    <Label fx:id="noRapportsLabel" style="-fx-font-style: italic; -fx-text-fill: #777; -fx-padding: 10;" text="Aucun rapport disponible" visible="false" />
+
+                    <VBox fx:id="rapportsContainer" spacing="15" />
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" style="-fx-padding: 15; -fx-background-color: #e3f2fd;">
+            <Button onAction="#handleBack" style="-fx-background-color: #757575; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 5 15; -fx-background-radius: 5;" text="Retour" />
+        </HBox>
+    </bottom>
+</BorderPane>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="tn.esprit.controllers.reclamation.client.AddReclamationController"
+      spacing="10" style="-fx-padding: 20;" prefWidth="600">
+
+    <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Add New Reclamation"/>
+    <Separator/>
+
+
+    <GridPane hgap="10" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="30"/>
+            <ColumnConstraints percentWidth="70"/>
+        </columnConstraints>
+
+        <!-- Row 1: Name -->
+        <Label text="Name:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="nameField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <!-- Row 2: Type -->
+        <Label text="Type:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="typeCombo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <!-- Row 3: Image -->
+        <Label text="Image (optional):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <HBox spacing="10" GridPane.rowIndex="2" GridPane.columnIndex="1">
+            <Label fx:id="imageLabel" text="No image selected" style="-fx-text-fill: #666;"/>
+            <Button fx:id="browseBtn" text="Browse..."/>
+        </HBox>
+    </GridPane>
+
+    <!-- Comment -->
+    <Label text="Comment:" style="-fx-font-weight: bold;"/>
+    <TextArea fx:id="commentaireArea" promptText="Enter reclamation details..."
+              style="-fx-wrap-text: true; -fx-pref-height: 150;"/>
+
+    <!-- Buttons -->
+    <HBox spacing="10" style="-fx-alignment: center-right; -fx-padding: 10 0 0 0;">
+        <Button fx:id="cancelBtn" text="Cancel" style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-min-width: 80;"/>
+        <Button fx:id="saveBtn" text="Save" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-min-width: 80;"/>
+    </HBox>
+</VBox>
